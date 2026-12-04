@@ -1,0 +1,632 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Senba</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -30 160 160'%3E%3Crect x='-8' y='-30' width='160' height='160' rx='28' fill='%23123F43'/%3E%3Cg fill='%23F6F3EB'%3E%3Cpath d='M0,55.3 L28.3,64.2 L30.6,79.4Z'/%3E%3Cpath d='M22.3,0 L63.6,50.6 L34.7,80.5Z'/%3E%3Cpath d='M37.1,83.6 L64.9,54.8 L88.9,77.9 L84.3,100Z'/%3E%3Cpath d='M104,10.6 L89.9,73.5 L66.2,50.7Z'/%3E%3Cpath d='M92.9,77.9 L105.7,49.4 L111,42.2 L121.4,46.8 L106.3,81.2 L88.6,98.2Z'/%3E%3C/g%3E%3Cpath fill='%23E9AA88' d='M113.4,39 L125.5,28.4 L143.2,52.1Z'/%3E%3C/svg%3E">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Senba is a full-service brand building agency for small businesses worldwide. Brands built one fold at a time. Brand identity, websites, social media and marketing systems for growing businesses, wherever they are.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap">
+<style>
+/* Layout: ivory page, deep-teal bands cut with folded diagonal edges like paper facets; crane assembles in the hero. */
+:root{
+  --bg:#F6F3EB;          /* warm ivory */
+  --surface:#FFFDF8;
+  --ink:#123F43;         /* deep teal */
+  --ink-soft:#3F6466;
+  --line:#DCD6C8;
+  --band:#123F43;        /* teal band */
+  --band-ink:#F6F3EB;
+  --band-soft:#B9CCCB;
+  --accent:#E9AA88;      /* soft apricot */
+  --accent-ink:#123F43;
+  --crane:#123F43;
+  --font: "Nunito Sans", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --step--1: .875rem; --step-0: 1.0625rem; --step-1: 1.3rem; --step-2: 1.75rem; --step-3: clamp(2rem,4.5vw,2.75rem); --step-4: clamp(2.6rem,7vw,4.6rem);
+  --wrap: 1120px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D2629; --surface:#12302F; --ink:#F1EDE3; --ink-soft:#A9BFBD; --line:#24474A;
+  --band:#081B1D; --band-ink:#F1EDE3; --band-soft:#93AFAD; --accent:#EDB394; --accent-ink:#0D2629; --crane:#F1EDE3; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0D2629; --surface:#12302F; --ink:#F1EDE3; --ink-soft:#A9BFBD; --line:#24474A;
+  --band:#081B1D; --band-ink:#F1EDE3; --band-soft:#93AFAD; --accent:#EDB394; --accent-ink:#0D2629; --crane:#F1EDE3; color-scheme:dark }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--step-0);line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0;letter-spacing:-.015em}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:var(--step--1);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.btn{display:inline-flex;align-items:center;gap:.5em;font:inherit;font-weight:800;text-decoration:none;border:0;cursor:pointer;
+  background:var(--accent);color:var(--accent-ink);padding:.85em 1.4em;border-radius:6px;transition:transform .15s ease, box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 -2px color-mix(in srgb,var(--accent) 45%,transparent)}
+.btn-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn-ghost:hover{box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.45rem;letter-spacing:-.01em}
+.brand svg{width:44px;height:auto;fill:var(--crane)}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-weight:700;font-size:.98rem}
+nav a{text-decoration:none;color:var(--ink-soft)}
+nav a:hover{color:var(--ink)}
+.top .btn{padding:.6em 1.1em;font-size:.95rem}
+@media (max-width:820px){nav{display:none}}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-block:72px 88px}
+.hero h1{font-size:var(--step-4);font-weight:900;letter-spacing:-.03em}
+.hero h1 span{display:block;color:var(--ink-soft);font-weight:700}
+.hero .lede{margin-top:22px;font-size:var(--step-1);color:var(--ink-soft);max-width:34ch;line-height:1.5}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .where{margin-top:28px;font-size:var(--step--1);font-weight:700;color:var(--ink-soft);letter-spacing:.04em}
+.crane-stage{position:relative}
+.crane-stage svg{width:100%;height:auto;display:block;fill:var(--crane);overflow:visible}
+.crane-stage .facet{transform-box:fill-box;transform-origin:center;animation:fold .9s cubic-bezier(.2,.8,.2,1) both}
+.crane-stage .facet:nth-child(1){--dx:-60px;--dy:20px;--r:-24deg;animation-delay:.05s}
+.crane-stage .facet:nth-child(2){--dx:-30px;--dy:-50px;--r:-14deg;animation-delay:.12s}
+.crane-stage .facet:nth-child(3){--dx:0px;--dy:50px;--r:10deg;animation-delay:0s}
+.crane-stage .facet:nth-child(4){--dx:40px;--dy:-50px;--r:16deg;animation-delay:.18s}
+.crane-stage .facet:nth-child(5){--dx:50px;--dy:30px;--r:18deg;animation-delay:.24s}
+.crane-stage .facet:nth-child(6){--dx:60px;--dy:-30px;--r:28deg;animation-delay:.3s}
+.crane-stage .facet.accent{fill:var(--accent)}
+@keyframes fold{from{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:.25}to{transform:none;opacity:1}}
+.crane-caption{margin-top:14px;font-size:var(--step--1);color:var(--ink-soft);text-align:right}
+@media (prefers-reduced-motion:reduce){.crane-stage .facet{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-block:40px 64px}.crane-stage{max-width:360px;order:-1}.crane-caption{text-align:left}}
+
+/* folded band */
+.band{background:var(--band);color:var(--band-ink);clip-path:polygon(0 3vw,38% 0,100% 2.2vw,100% calc(100% - 2.6vw),64% 100%,0 calc(100% - 1.4vw))}
+.band .wrap{padding-block:calc(72px + 3vw)}
+.band .eyebrow{color:var(--accent)}
+.band p.sub,.band .section-head p.sub{color:var(--band-soft)}
+
+.section-head{display:grid;gap:12px;max-width:640px;margin-bottom:44px}
+.section-head h2{font-size:var(--step-3);font-weight:900}
+.section-head p.sub{font-size:var(--step-1);color:var(--ink-soft);line-height:1.5}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:color-mix(in srgb,var(--band-ink) 14%,transparent)}
+.svc{background:var(--band);padding:28px 26px 30px;display:grid;gap:10px;align-content:start}
+.svc .tag{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.svc h3{font-size:var(--step-1);font-weight:800}
+.svc p{color:var(--band-soft);font-size:1rem}
+@media (max-width:900px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.services{grid-template-columns:1fr}}
+
+/* who */
+.who .wrap{padding-block:88px}
+.who-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:2px solid var(--ink);padding:.5em 1em;border-radius:4px;font-weight:700;font-size:.98rem}
+.who-note{display:grid;gap:16px;color:var(--ink-soft);font-size:var(--step-0);max-width:60ch}
+.who-note strong{color:var(--ink)}
+@media (max-width:820px){.who-grid{grid-template-columns:1fr;gap:28px}}
+
+/* steps */
+.steps-sec .wrap{padding-block:0 96px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{border-top:3px solid var(--ink);padding-top:18px;display:grid;gap:8px;align-content:start}
+.steps .n{font-weight:900;font-size:.85rem;letter-spacing:.12em;color:var(--ink-soft)}
+.steps h3{font-size:var(--step-1);font-weight:800}
+.steps p{color:var(--ink-soft);font-size:1rem}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* packages */
+.pk .wrap{padding-block:0 96px}
+.packages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.pkg{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.pkg.feature{border:2px solid var(--ink)}
+.pkg .for{font-size:var(--step--1);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.pkg h3{font-size:var(--step-2);font-weight:900}
+.pkg ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:1rem}
+.pkg li{display:grid;grid-template-columns:14px 1fr;gap:10px;align-items:baseline}
+.pkg li::before{content:"";width:9px;height:9px;background:var(--accent);clip-path:polygon(0 0,100% 50%,0 100%);transform:translateY(-1px)}
+.pkg .plus{font-weight:800;color:var(--ink)}
+.pkg .foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:.95rem;color:var(--ink-soft)}
+.badge{align-self:flex-start;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;padding:.3em .7em;border-radius:4px}
+@media (max-width:900px){.packages{grid-template-columns:1fr}}
+
+/* story */
+.story-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.story-grid h2{font-size:var(--step-3);font-weight:900}
+.story-text{display:grid;gap:18px;color:var(--band-soft);max-width:58ch}
+.story-text p:first-of-type{color:var(--band-ink);font-size:var(--step-1);line-height:1.5}
+.tally{border:2px solid color-mix(in srgb,var(--band-ink) 35%,transparent);border-radius:10px;padding:28px;display:grid;gap:16px}
+.tally .label{font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.tally .count{font-size:clamp(3.4rem,8vw,5rem);font-weight:900;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.tally .count small{font-size:.32em;font-weight:700;color:var(--band-soft);letter-spacing:0;margin-left:.3em}
+.flock{display:grid;grid-template-columns:repeat(50,1fr);gap:2px}
+.flock i{aspect-ratio:1;border-radius:1px;background:color-mix(in srgb,var(--band-ink) 16%,transparent)}
+.flock i.first{background:var(--accent)}
+.tally p{color:var(--band-soft);font-size:.98rem}
+@media (max-width:820px){.story-grid{grid-template-columns:1fr;gap:36px}}
+
+/* founder */
+.founder .wrap{padding-block:96px 40px}
+.founder-grid{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:start;max-width:860px}
+.mono{width:120px;height:120px;border-radius:10px;background:var(--band);display:grid;place-items:center}
+.mono svg{width:84px;fill:var(--accent)}
+.founder h2{font-size:var(--step-2);font-weight:900}
+.founder .role{color:var(--ink-soft);font-weight:700;margin-top:4px}
+.founder p.body{margin-top:16px;color:var(--ink-soft);max-width:62ch}
+@media (max-width:600px){.founder-grid{grid-template-columns:1fr;gap:20px}.mono{width:88px;height:88px}.mono svg{width:62px}}
+
+/* contact */
+.contact .wrap{padding-block:56px 96px}
+.cta-card{background:var(--surface);border:2px solid var(--ink);border-radius:12px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.cta-card h2{font-size:var(--step-3);font-weight:900}
+.cta-card p.sub{margin-top:14px;color:var(--ink-soft);font-size:var(--step-1);line-height:1.5;max-width:40ch}
+.reach{display:grid;gap:14px}
+.reach .label{font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.email-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.email{font-size:var(--step-1);font-weight:800;user-select:all;word-break:break-all}
+.copy{font:inherit;font-weight:800;font-size:.9rem;background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:.4em .9em;cursor:pointer}
+.copied{font-size:.9rem;color:var(--ink-soft);min-height:1.4em}
+@media (max-width:820px){.cta-card{grid-template-columns:1fr}}
+
+/* six folds */
+.folds .wrap{padding-block:96px}
+.fold-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.fold{background:var(--surface);padding:28px 26px 30px;display:grid;gap:10px;align-content:start;min-width:0}
+.fold svg{width:72px;height:auto;overflow:visible}
+.fold svg path{fill:color-mix(in srgb,var(--ink) 14%,transparent)}
+.fold svg path.on{fill:var(--accent)}
+.fold .word{font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.fold h3{font-size:var(--step-1);font-weight:900}
+.fold p{color:var(--ink-soft);font-size:1rem}
+.folds .close{margin-top:28px;font-weight:800;font-size:var(--step-1)}
+@media (max-width:900px){.fold-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.fold-grid{grid-template-columns:1fr}}
+
+/* dictionary entry */
+.define{border-left:3px solid var(--accent);padding:4px 0 4px 20px;display:grid;gap:10px;max-width:58ch}
+.define .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.define .word{font-size:var(--step-2);font-weight:900;color:var(--band-ink)}
+.define .say{font-weight:700;color:var(--accent)}
+.define .pos{font-style:italic;color:var(--band-soft)}
+.define ol{margin:0;padding-left:1.3em;display:grid;gap:8px;color:var(--band-soft)}
+.define em{color:var(--band-ink);font-style:italic}
+.cta-card .btn{margin-top:22px}
+
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:28px;color:var(--ink-soft);font-size:.92rem}
+footer .brand{font-size:1.1rem;color:var(--ink)}
+footer .brand svg{width:32px}
+
+/* legal pages */
+.legal .wrap{max-width:780px;padding-block:56px 96px}
+.legal h1{font-size:var(--step-3);font-weight:900;margin-top:10px}
+.legal .updated{color:var(--ink-soft);font-weight:700;margin:8px 0 28px}
+.legal h2{font-size:var(--step-1);font-weight:900;margin:40px 0 12px}
+.legal h3{font-size:1.02rem;font-weight:800;margin:20px 0 8px}
+.legal p,.legal li{color:var(--ink-soft);max-width:68ch}
+.legal p+p{margin-top:12px}
+.legal strong{color:var(--ink)}
+.legal ul{padding-left:1.2em;display:grid;gap:8px;margin:10px 0}
+.legal .callout{margin-top:14px;background:var(--surface);border:2px solid var(--ink);border-radius:8px;padding:18px 20px}
+.legal .back{display:inline-block;font-weight:800;text-decoration:none;margin-bottom:28px;color:var(--ink-soft)}
+.legal .back:hover{color:var(--ink)}
+.foot-links{display:flex;gap:18px}
+.foot-links a{text-decoration:none;font-weight:700}
+.foot-links a:hover{color:var(--ink)}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="crane" viewBox="0 0 143.2 100">
+    <path d="M0.0,55.3 L28.3,64.2 L30.6,79.4Z"/>
+    <path d="M22.3,0.0 L63.6,50.6 L34.7,80.5Z"/>
+    <path d="M37.1,83.6 L64.9,54.8 L88.9,77.9 L84.3,100.0Z"/>
+    <path d="M104.0,10.6 L89.9,73.5 L66.2,50.7Z"/>
+    <path d="M92.9,77.9 L105.7,49.4 L111.0,42.2 L121.4,46.8 L106.3,81.2 L88.6,98.2Z"/>
+    <path d="M113.4,39.0 L125.5,28.4 L143.2,52.1Z"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Senba home"><svg viewBox="0 0 143.2 100" aria-hidden="true"><use href="#crane"/></svg>Senba</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#folds">The Six Folds</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#story">Our story</a></li>
+    </ul></nav>
+    <a class="btn" data-book href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ088R1MBQh_BXeQfRuYgvhHehFLxUCMMOfWtQSMid0XPsMbgBFOfnCYQcAKryW9jY9YbAAikBqn?gv=true" target="_blank" rel="noopener">Book The First Fold</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Brand building for small businesses, worldwide</p>
+        <h1 style="margin-top:14px">Brands built<span>one fold at a time.</span></h1>
+        <p class="lede">Senba is the branding, website, marketing and follow-up team your business needs, for less than the cost of hiring one person. You run the business. We make it look and run like the established brand it is becoming.</p>
+        <div class="ctas">
+          <a class="btn" data-book href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ088R1MBQh_BXeQfRuYgvhHehFLxUCMMOfWtQSMid0XPsMbgBFOfnCYQcAKryW9jY9YbAAikBqn?gv=true" target="_blank" rel="noopener">Book The First Fold</a>
+          <a class="btn btn-ghost" href="#packages">See packages</a>
+        </div>
+        <p class="where">Fully remote · Rooted in Texas · Building brands around the world</p>
+      </div>
+      <div class="crane-stage" aria-hidden="true">
+        <svg viewBox="0 0 143.2 100">
+          <path class="facet" d="M0.0,55.3 L28.3,64.2 L30.6,79.4Z"/>
+          <path class="facet" d="M22.3,0.0 L63.6,50.6 L34.7,80.5Z"/>
+          <path class="facet" d="M37.1,83.6 L64.9,54.8 L88.9,77.9 L84.3,100.0Z"/>
+          <path class="facet" d="M104.0,10.6 L89.9,73.5 L66.2,50.7Z"/>
+          <path class="facet" d="M92.9,77.9 L105.7,49.4 L111.0,42.2 L121.4,46.8 L106.3,81.2 L88.6,98.2Z"/>
+          <path class="facet accent" d="M113.4,39.0 L125.5,28.4 L143.2,52.1Z"/>
+        </svg>
+        <p class="crane-caption"><a href="#folds">Six folds. One brand that holds together.</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What we handle</p>
+        <h2>Everything a growing business needs to look sharp and get booked.</h2>
+        <p class="sub">Most owners juggle a logo designer, a web person, a social media freelancer and three apps that don't talk to each other. Senba replaces all of it with one team and one system.</p>
+      </div>
+      <div class="services">
+        <article class="svc"><span class="tag">Look the part</span><h3>Brand identity</h3><p>Logo, colors, fonts and a simple brand guide, so your truck, your cards and your website all look like the same company.</p></article>
+        <article class="svc"><span class="tag">Get found</span><h3>Websites</h3><p>A fast, mobile-friendly site written to turn visitors into calls, quotes and bookings. Built for Google, not just for looks.</p></article>
+        <article class="svc"><span class="tag">Get booked</span><h3>Funnels and landing pages</h3><p>Focused pages for your offers and ads that capture the lead and send it straight to your phone and your calendar.</p></article>
+        <article class="svc"><span class="tag">Stay visible</span><h3>Social media</h3><p>Branded content and a posting plan that keeps your business in front of the right customers without taking over your evenings.</p></article>
+        <article class="svc"><span class="tag">Never miss a lead</span><h3>CRM and automation</h3><p>Missed-call text back, instant lead follow-up, appointment reminders and re-engagement, all running on autopilot.</p></article>
+        <article class="svc"><span class="tag">Build trust</span><h3>Reviews and reputation</h3><p>Automatic review requests after every job, so your Google rating grows as fast as your customer list.</p></article>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="folds" id="folds">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The Six Folds</p>
+        <h2>Our crane is made of six folds. So is everything we build.</h2>
+        <p class="sub">Each fold is one belief behind how Senba works. Take one away and the crane loses its shape.</p>
+      </div>
+      <div class="fold-grid">
+        <article class="fold"><svg viewBox="0 0 143.2 100" aria-hidden="true"><path d="M0.0,55.3 L28.3,64.2 L30.6,79.4Z" class="on"/><path d="M22.3,0.0 L63.6,50.6 L34.7,80.5Z"/><path d="M37.1,83.6 L64.9,54.8 L88.9,77.9 L84.3,100.0Z"/><path d="M104.0,10.6 L89.9,73.5 L66.2,50.7Z"/><path d="M92.9,77.9 L105.7,49.4 L111.0,42.2 L121.4,46.8 L106.3,81.2 L88.6,98.2Z"/><path d="M113.4,39.0 L125.5,28.4 L143.2,52.1Z"/></svg><span class="word">Patience</span><h3>Built to last, not to trend.</h3><p>Great brands are folded, not rushed. We play the long game.</p></article><article class="fold"><svg viewBox="0 0 143.2 100" aria-hidden="true"><path d="M0.0,55.3 L28.3,64.2 L30.6,79.4Z"/><path d="M22.3,0.0 L63.6,50.6 L34.7,80.5Z" class="on"/><path d="M37.1,83.6 L64.9,54.8 L88.9,77.9 L84.3,100.0Z"/><path d="M104.0,10.6 L89.9,73.5 L66.2,50.7Z"/><path d="M92.9,77.9 L105.7,49.4 L111.0,42.2 L121.4,46.8 L106.3,81.2 L88.6,98.2Z"/><path d="M113.4,39.0 L125.5,28.4 L143.2,52.1Z"/></svg><span class="word">Intention</span><h3>Every crease counts.</h3><p>If it doesn't mean something, it doesn't make the fold.</p></article><article class="fold"><svg viewBox="0 0 143.2 100" aria-hidden="true"><path d="M0.0,55.3 L28.3,64.2 L30.6,79.4Z"/><path d="M22.3,0.0 L63.6,50.6 L34.7,80.5Z"/><path d="M37.1,83.6 L64.9,54.8 L88.9,77.9 L84.3,100.0Z" class="on"/><path d="M104.0,10.6 L89.9,73.5 L66.2,50.7Z"/><path d="M92.9,77.9 L105.7,49.4 L111.0,42.2 L121.4,46.8 L106.3,81.2 L88.6,98.2Z"/><path d="M113.4,39.0 L125.5,28.4 L143.2,52.1Z"/></svg><span class="word">Courage</span><h3>Be unmistakable.</h3><p>Playing it safe is how brands disappear. We'd rather be remembered.</p></article><article class="fold"><svg viewBox="0 0 143.2 100" aria-hidden="true"><path d="M0.0,55.3 L28.3,64.2 L30.6,79.4Z"/><path d="M22.3,0.0 L63.6,50.6 L34.7,80.5Z"/><path d="M37.1,83.6 L64.9,54.8 L88.9,77.9 L84.3,100.0Z"/><path d="M104.0,10.6 L89.9,73.5 L66.2,50.7Z" class="on"/><path d="M92.9,77.9 L105.7,49.4 L111.0,42.2 L121.4,46.8 L106.3,81.2 L88.6,98.2Z"/><path d="M113.4,39.0 L125.5,28.4 L143.2,52.1Z"/></svg><span class="word">Craft</span><h3>Care you can feel.</h3><p>We sweat the details nobody notices until they're missing.</p></article><article class="fold"><svg viewBox="0 0 143.2 100" aria-hidden="true"><path d="M0.0,55.3 L28.3,64.2 L30.6,79.4Z"/><path d="M22.3,0.0 L63.6,50.6 L34.7,80.5Z"/><path d="M37.1,83.6 L64.9,54.8 L88.9,77.9 L84.3,100.0Z"/><path d="M104.0,10.6 L89.9,73.5 L66.2,50.7Z"/><path d="M92.9,77.9 L105.7,49.4 L111.0,42.2 L121.4,46.8 L106.3,81.2 L88.6,98.2Z" class="on"/><path d="M113.4,39.0 L125.5,28.4 L143.2,52.1Z"/></svg><span class="word">Community</span><h3>No crane flies alone.</h3><p>Brands grow with the people around them, and so do we.</p></article><article class="fold"><svg viewBox="0 0 143.2 100" aria-hidden="true"><path d="M0.0,55.3 L28.3,64.2 L30.6,79.4Z"/><path d="M22.3,0.0 L63.6,50.6 L34.7,80.5Z"/><path d="M37.1,83.6 L64.9,54.8 L88.9,77.9 L84.3,100.0Z"/><path d="M104.0,10.6 L89.9,73.5 L66.2,50.7Z"/><path d="M92.9,77.9 L105.7,49.4 L111.0,42.2 L121.4,46.8 L106.3,81.2 L88.6,98.2Z"/><path d="M113.4,39.0 L125.5,28.4 L143.2,52.1Z" class="on"/></svg><span class="word">Hope</span><h3>Every fold is a wish.</h3><p>We build for where you're going, not just where you are.</p></article>
+      </div>
+      <p class="close">Six folds. One brand that holds together.</p>
+    </div>
+  </section>
+
+  <section class="who">
+    <div class="wrap who-grid">
+      <div class="section-head" style="margin-bottom:0">
+        <p class="eyebrow">Who we build for</p>
+        <h2>Small businesses ready to look as good as the work they do.</h2>
+      </div>
+      <div style="display:grid;gap:24px">
+        <div class="chips">
+          <span class="chip">Contractors</span><span class="chip">Home services</span><span class="chip">Salons and beauty</span><span class="chip">Restaurants</span><span class="chip">Medical practices</span><span class="chip">Professional services</span>
+        </div>
+        <div class="who-note">
+          <p>Senba is built for owners who have <strong>never had real branding before.</strong> You built the business on referrals and hustle, and now you want the website, reviews and follow-up that match the quality of your work.</p>
+          <p>If that sounds like you, you are exactly who Senba was built for.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps-sec" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>From first call to a brand that runs itself.</h2>
+      </div>
+      <ol class="steps">
+        <li><span class="n">STEP 1</span><h3>The First Fold</h3><p>A 30-minute conversation about your business, your customers and what your brand should be saying.</p></li>
+        <li><span class="n">STEP 2</span><h3>Build</h3><p>We create your identity, website and systems, and you review every piece before it goes live.</p></li>
+        <li><span class="n">STEP 3</span><h3>Launch</h3><p>Your new brand goes live everywhere at once: website, Google profile, social and follow-up.</p></li>
+        <li><span class="n">STEP 4</span><h3>Grow</h3><p>Monthly content, updates and simple reports in plain English, so you always know what's working.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="pk" id="packages">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Packages</p>
+        <h2>Start where you are. Add the team as you grow.</h2>
+        <p class="sub">Every business is different, so pricing is set after The First Fold. No long proposals and no surprise fees.</p>
+      </div>
+      <div class="packages">
+        <article class="pkg">
+          <span class="for">For new and rebranding businesses</span>
+          <h3>Foundation</h3>
+          <ul><li>Logo and brand identity</li><li>Brand guide</li><li>Website, up to 5 pages</li><li>Google Business Profile setup</li></ul>
+          <p class="foot">A one-time build to look established from day one.</p>
+        </article>
+        <article class="pkg feature">
+                    <span class="for">For businesses ready for more leads</span>
+          <h3>Growth</h3>
+          <ul><li class="plus">Everything in Foundation</li><li>Lead capture funnel</li><li>CRM with missed-call text back</li><li>Automated follow-up and reminders</li><li>Review request automation</li></ul>
+          <p class="foot">Build plus a monthly plan that keeps your systems running.</p>
+        </article>
+        <article class="pkg">
+          <span class="for">For owners who want it all handled</span>
+          <h3>Full Team</h3>
+          <ul><li class="plus">Everything in Growth</li><li>Monthly social media content</li><li>Email and text campaigns</li><li>Ongoing website updates</li><li>Monthly results report</li></ul>
+          <p class="foot">Everything handled, month after month.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="story">
+    <div class="wrap story-grid">
+      <div style="display:grid;gap:20px">
+        <p class="eyebrow">Why Senba</p>
+        <h2>A thousand businesses. A thousand cranes.</h2>
+        <div class="define" aria-label="Definition of Senba">
+          <div class="head"><span class="word">sen·ba</span><span class="say">say it: SEN-bah</span><span class="pos">noun</span></div>
+          <ol>
+            <li>From <em>senbazuru</em> (千羽鶴): a thousand paper cranes, folded one at a time as a wish for something lasting.</li>
+            <li><em>Our meaning:</em> a brand built with patience and intention, one fold at a time, until it's ready to fly.</li>
+          </ol>
+        </div>
+        <div class="story-text">
+          <p>Senba takes its name from senbazuru, the Japanese tradition of folding a thousand paper cranes. Each crane is folded by hand, one at a time, as a wish for something lasting.</p>
+          <p>That is how we believe brands should be built: with patience, intention and care. It doesn't hurt that our founder's last name is Crane, and with family in Japan, it's a tradition that feels close to home. Every business we work with is one more crane in the thousand.</p>
+        </div>
+      </div>
+      <div class="tally" aria-label="Cranes folded so far">
+        <span class="label">Cranes folded</span>
+        <div class="count">001<small>of 1,000</small></div>
+        <div class="flock" id="flock" aria-hidden="true"></div>
+        <p>One crane folded, 999 to go. Your business could be the next one.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="founder">
+    <div class="wrap founder-grid">
+      <div class="mono" aria-hidden="true"><svg viewBox="0 0 143.2 100"><use href="#crane"/></svg></div>
+      <div>
+        <p class="eyebrow">Meet the founder</p>
+        <h2 style="margin-top:10px">Tiarra Crane</h2>
+        <p class="role">Founder, Senba</p>
+        <p class="body">Tiarra has spent more than 15 years building brands and the teams behind them, from field marketing and experiential brand activations to leading recruiting and operations for a global company. She started Senba to give small business owners everywhere the polish and systems that big brands take for granted, without the big-agency price tag.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="cta-card">
+        <div>
+          <p class="eyebrow">Book The First Fold</p>
+          <h2 style="margin-top:10px">Let's fold your first crane.</h2>
+          <p class="sub">Every paper crane starts with a single fold, and so does every brand we build. In 30 minutes we'll talk about your business, your customers and what your brand should be saying. You'll leave with clear next steps, whether or not we work together.</p>
+          <a class="btn" data-book href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ088R1MBQh_BXeQfRuYgvhHehFLxUCMMOfWtQSMid0XPsMbgBFOfnCYQcAKryW9jY9YbAAikBqn?gv=true" target="_blank" rel="noopener">Pick a time</a>
+        </div>
+        <div class="reach">
+          <span class="label">Email us</span>
+          <div class="email-row">
+            <span class="email" id="email">hello@hellosenba.com</span>
+            <button class="copy" id="copyBtn" type="button">Copy</button>
+          </div>
+          <span class="copied" id="copied" aria-live="polite"></span>
+          <span class="label" style="margin-top:6px">Where we work</span>
+          <span style="font-weight:700">Anywhere. Senba is fully remote, so we work on your time zone, wherever your business calls home.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="legal" id="privacy-view" hidden>
+  <div class="wrap">
+    <a class="back" href="#top">Back to Senba</a>
+    <p class="eyebrow">Legal</p>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Effective October 28, 2026</p>
+
+    <p>This Privacy Policy explains how Senba ("Senba," "we," "us," or "our") collects, uses, shares and protects personal information when you visit hellosenba.com, contact us, receive text messages from us, or work with us as a client. If you have questions, email <strong>hello@hellosenba.com</strong>.</p>
+
+    <h2>1. Information we collect</h2>
+    <h3>Information you give us</h3>
+    <ul>
+      <li><strong>Contact details</strong>, such as your name, email address, phone number and business name, when you fill out a form, book a call, or email us.</li>
+      <li><strong>Business information</strong> you share so we can do the work, such as your logo files, brand materials, website content, social media accounts and marketing goals.</li>
+      <li><strong>Billing information</strong>, such as your billing name and address. Card and bank details are entered directly with our payment processor and are not stored by Senba.</li>
+      <li><strong>Messages</strong> you send us by email, text, chat or phone.</li>
+    </ul>
+    <h3>Information collected automatically</h3>
+    <ul>
+      <li><strong>Device and usage data</strong>, such as your browser type, device type, IP address, approximate location, the pages you visit and how you arrived at our site.</li>
+      <li><strong>Cookies and similar tools</strong> that keep our site working, remember your preferences, and help us understand how visitors use it. See section 6.</li>
+    </ul>
+
+    <h2>2. How we use your information</h2>
+    <ul>
+      <li>To respond to inquiries and schedule calls.</li>
+      <li>To provide our services, manage client accounts and deliver projects.</li>
+      <li>To send appointment confirmations, reminders, project updates and customer support messages.</li>
+      <li>To send marketing emails or texts, only where you have agreed to receive them. You can opt out at any time.</li>
+      <li>To process payments and keep business records.</li>
+      <li>To improve our website and services, and to keep them secure.</li>
+      <li>To meet legal, tax and accounting obligations.</li>
+    </ul>
+    <p>Where the law requires a legal basis for using personal information (for example, in the European Economic Area or the United Kingdom), we rely on your consent, on what is necessary to perform a contract with you, on our legitimate interest in running and growing our business, or on a legal obligation.</p>
+
+    <h2>3. Text messaging (SMS)</h2>
+    <p>If you give us your mobile number and agree to receive texts, we may send messages about your inquiry, appointments, projects and account, and, if you opted in, occasional offers. Message frequency varies. Message and data rates may apply. Reply <strong>STOP</strong> to opt out at any time, or <strong>HELP</strong> for help.</p>
+    <p class="callout"><strong>We do not sell, rent or share your mobile phone number, text messaging opt-in data or consent with third parties or affiliates for their marketing or promotional purposes.</strong> Text messaging opt-in data and consent will not be shared with, sold to, or purchased from any third party. This does not include the service providers that help us deliver messages, who may only use your information to provide that service to us.</p>
+
+    <h2>4. How we share information</h2>
+    <p>We do not sell your personal information. We share it only in these situations:</p>
+    <ul>
+      <li><strong>Service providers</strong> who help us run the business, such as our CRM and marketing platform, email and file storage provider, scheduling tools, payment processors and website hosting. They may only use your information to perform services for us.</li>
+      <li><strong>With your direction</strong>, for example when you ask us to connect your accounts or work with another vendor on your behalf.</li>
+      <li><strong>For legal reasons</strong>, when required by law, to respond to valid legal requests, or to protect the rights, safety and property of Senba, our clients or others.</li>
+      <li><strong>Business transfers</strong>, if Senba is involved in a merger, acquisition or sale of assets. You will be notified of any change in ownership.</li>
+    </ul>
+
+    <h2>5. Data we handle for our clients</h2>
+    <p>When we build and manage websites, CRMs, funnels and automations for clients, we may process information about our clients' own customers and leads. In that role we act on our client's behalf and follow their instructions, and the client's own privacy policy governs how that information is used. If you are a customer of one of our clients, please contact that business directly with privacy requests. We will help them respond.</p>
+
+    <h2>6. Cookies and analytics</h2>
+    <p>Our site uses cookies and similar tools for essential functions, analytics and, in some cases, advertising measurement. You can block or delete cookies in your browser settings. Some parts of the site may not work properly without them. Where the law requires consent for non-essential cookies, we will ask for it first.</p>
+
+    <h2>7. How long we keep information</h2>
+    <p>We keep personal information for as long as we need it for the purposes in this policy: while you are a client or prospect, and afterward as long as required for legal, tax and accounting purposes or to resolve disputes. When we no longer need it, we delete or anonymize it.</p>
+
+    <h2>8. How we protect information</h2>
+    <p>We use reasonable administrative, technical and physical safeguards, including access controls and reputable, secure software providers. No method of storing or sending data online is completely secure, so we cannot guarantee absolute security.</p>
+
+    <h2>9. International visitors and clients</h2>
+    <p>Senba is based in the United States and works with clients around the world. Your information may be stored and processed in the United States or other countries where our service providers operate. Where required, we use appropriate safeguards, such as standard contractual clauses, for international transfers.</p>
+
+    <h2>10. Your privacy rights</h2>
+    <p>Depending on where you live, you may have the right to:</p>
+    <ul>
+      <li>Access the personal information we hold about you and get a copy of it.</li>
+      <li>Correct information that is wrong or incomplete.</li>
+      <li>Delete your personal information.</li>
+      <li>Object to or limit certain uses, including direct marketing.</li>
+      <li>Withdraw your consent at any time, without affecting earlier processing.</li>
+      <li>Opt out of the sale or sharing of personal information or targeted advertising. Senba does not sell personal information.</li>
+      <li>Complain to your local data protection authority.</li>
+    </ul>
+    <p>To use any of these rights, email <strong>hello@hellosenba.com</strong>. We may need to verify your identity before acting on a request. We will not treat you differently for using your privacy rights.</p>
+
+    <h2>11. Children</h2>
+    <p>Our website and services are for businesses and are not directed to children. We do not knowingly collect personal information from anyone under 16. If you believe a child has given us personal information, contact us and we will delete it.</p>
+
+    <h2>12. Links to other sites</h2>
+    <p>Our site may link to other websites and platforms. Their privacy practices are their own, so please review their policies.</p>
+
+    <h2>13. Changes to this policy</h2>
+    <p>We may update this Privacy Policy from time to time. When we do, we will change the effective date above, and we will give additional notice for significant changes where required.</p>
+
+    <h2>14. Contact us</h2>
+    <p>Senba<br>Email: <strong>hello@hellosenba.com</strong><br>Website: hellosenba.com</p>
+  </div>
+</section>
+
+<section class="legal" id="terms-view" hidden>
+  <div class="wrap">
+    <a class="back" href="#top">Back to Senba</a>
+    <p class="eyebrow">Legal</p>
+    <h1>Terms and Conditions</h1>
+    <p class="updated">Effective October 28, 2026</p>
+
+    <p>These Terms and Conditions ("Terms") govern your use of hellosenba.com and any services, communications and text messages from Senba ("Senba," "we," "us," or "our"). By using our website or services, you agree to these Terms. If you do not agree, please do not use them.</p>
+
+    <h2>1. Our services</h2>
+    <p>Senba is a full-service brand building agency. We provide brand identity design, website and landing page design, sales funnels, social media content, CRM setup, marketing automation, review management and related services for small businesses.</p>
+
+    <h2>2. Client agreements</h2>
+    <p>The scope, timeline, pricing and deliverables for each client project are set out in a separate proposal, statement of work or service agreement. If that agreement conflicts with these Terms, the agreement controls for that project.</p>
+
+    <h2>3. Payment</h2>
+    <p>Fees and payment schedules are set in your client agreement. Unless that agreement says otherwise, invoices are due on receipt, recurring services are billed in advance, and work may be paused if payments are overdue. Fees for third-party tools, ad spend, domains, stock assets or software subscriptions are your responsibility unless your agreement includes them.</p>
+
+    <h2>4. Your responsibilities</h2>
+    <ul>
+      <li>Provide accurate information, content and approvals in a timely way.</li>
+      <li>Confirm you have the rights to any logos, images, text or other materials you give us to use.</li>
+      <li>Make sure your own marketing, including emails and texts sent through systems we build for you, follows the laws that apply to your business and customers, including consent requirements.</li>
+      <li>Keep your account logins secure.</li>
+    </ul>
+
+    <h2>5. Text messaging (SMS) terms</h2>
+    <p>By giving us your mobile number and opting in, you agree to receive text messages from Senba.</p>
+    <ul>
+      <li><strong>Types of messages:</strong> replies to your inquiries, appointment confirmations and reminders, project and account updates, customer support, and, if you opted in, occasional promotional offers.</li>
+      <li><strong>Message frequency:</strong> varies based on your inquiry and account activity.</li>
+      <li><strong>Cost:</strong> message and data rates may apply, according to your mobile carrier plan.</li>
+      <li><strong>Opt out:</strong> reply <strong>STOP</strong> at any time to unsubscribe. You will receive one message confirming you have been unsubscribed and will receive no further texts unless you opt in again.</li>
+      <li><strong>Help:</strong> reply <strong>HELP</strong> for assistance, or email <strong>hello@hellosenba.com</strong>.</li>
+      <li><strong>Carriers:</strong> mobile carriers are not liable for delayed or undelivered messages.</li>
+      <li><strong>Consent:</strong> agreeing to receive texts is not a condition of buying any service.</li>
+      <li><strong>Privacy:</strong> your mobile number and opt-in consent are never sold or shared with third parties for marketing. See our <a href="#privacy">Privacy Policy</a>.</li>
+    </ul>
+
+    <h2>6. Intellectual property</h2>
+    <p>Everything on this website, including text, graphics, the Senba name and crane logo, is owned by Senba and may not be copied or used without our written permission.</p>
+    <p>For client work, ownership of final deliverables passes to the client once all fees for that work are paid in full, unless the client agreement says otherwise. Senba keeps ownership of its own tools, templates, processes and pre-existing materials, and of drafts and concepts not selected. Third-party assets, such as fonts, stock images and software, remain subject to their own licenses. We may show completed work in our portfolio unless you ask us in writing not to.</p>
+
+    <h2>7. Third-party platforms</h2>
+    <p>Our services rely on third-party platforms, such as CRM, website hosting, email, social media and payment providers. Senba is not responsible for outages, changes, policy decisions or data loss caused by those platforms.</p>
+
+    <h2>8. Results</h2>
+    <p>We work hard to help your business grow, but marketing results depend on many factors outside our control. We do not guarantee specific results, such as rankings, leads, followers, sales or revenue.</p>
+
+    <h2>9. Acceptable use of our website</h2>
+    <p>You agree not to misuse our website, including by attempting to break into it, disrupting it, scraping it in bulk, or using it for anything unlawful.</p>
+
+    <h2>10. Disclaimer</h2>
+    <p>Our website and its content are provided "as is" and "as available," without warranties of any kind, to the fullest extent the law allows.</p>
+
+    <h2>11. Limitation of liability</h2>
+    <p>To the fullest extent the law allows, Senba is not liable for indirect, incidental, special, consequential or punitive damages, or for lost profits, revenue or data. Our total liability for any claim related to our website or services is limited to the amount you paid Senba for the services involved in the three months before the claim.</p>
+
+    <h2>12. Indemnification</h2>
+    <p>You agree to defend and hold Senba harmless from claims arising from materials you provide to us, your use of our services, or your breach of these Terms or the law.</p>
+
+    <h2>13. Termination</h2>
+    <p>Either party may end ongoing services as described in the client agreement. We may suspend access to our website or services if these Terms are violated.</p>
+
+    <h2>14. Governing law</h2>
+    <p>These Terms are governed by the laws of the State of Texas, without regard to conflict-of-law rules. Any dispute will be handled in the state or federal courts located in Collin County, Texas, unless the law where you live requires otherwise.</p>
+
+    <h2>15. Changes to these Terms</h2>
+    <p>We may update these Terms from time to time. The effective date above shows when they last changed. Continuing to use our website or services after a change means you accept the updated Terms.</p>
+
+    <h2>16. Contact us</h2>
+    <p>Senba<br>Email: <strong>hello@hellosenba.com</strong><br>Website: hellosenba.com</p>
+  </div>
+</section>
+
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><svg viewBox="0 0 143.2 100" aria-hidden="true"><use href="#crane"/></svg>Senba</a>
+    <span>Brands built one fold at a time.</span>
+    <span>© 2026 Senba · Rooted in Texas, working worldwide</span>
+    <span class="foot-links"><a href="#privacy">Privacy Policy</a><a href="#terms">Terms and Conditions</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var main=document.getElementById('top'),pv=document.getElementById('privacy-view'),tv=document.getElementById('terms-view');
+  function route(){
+    var h=location.hash.replace('#','');
+    var legal=(h==='privacy'||h==='terms');
+    main.hidden=legal; pv.hidden=(h!=='privacy'); tv.hidden=(h!=='terms');
+    if(legal){window.scrollTo(0,0);}
+    else if(h){var el=document.getElementById(h); if(el){el.scrollIntoView();}}
+  }
+  window.addEventListener('hashchange',route); route();
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('flock');
+  if(f){var h='';for(var i=0;i<1000;i++){h+='<i'+(i===0?' class="first"':'')+'></i>';}f.innerHTML=h;}
+  var b=document.getElementById('copyBtn'),m=document.getElementById('copied'),e=document.getElementById('email');
+  b.addEventListener('click',function(){
+    var t=e.textContent.trim();
+    function sel(){var r=document.createRange();r.selectNodeContents(e);var s=window.getSelection();s.removeAllRanges();s.addRange(r);m.textContent='Selected. Press Ctrl+C or Cmd+C to copy.';}
+    try{navigator.clipboard.writeText(t).then(function(){m.textContent='Copied to clipboard.';},sel);}catch(err){sel();}
+  });
+})();
+</script>
+
+</body></html>
