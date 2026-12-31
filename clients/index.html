@@ -53,6 +53,18 @@ td.d{white-space:nowrap}
 .demo-bar{background:var(--band);padding:8px 16px}
 #demoHost{flex:1;min-height:0}
 #demoHost iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.clients{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px;margin-top:22px}
+.client{display:flex;flex-direction:column}
+.client h2{font-size:1.35rem}
+.client p{margin:6px 0 0}
+.client dl{margin:14px 0 18px;font-size:.92rem}
+.client dt{font-weight:700}
+.client dd{margin:0 0 8px;color:var(--ink-soft);overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.homehead{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between}
+.homehead h1{font-size:clamp(1.9rem,4vw,2.6rem)}
+.preview{background:var(--accent);color:#123F43}
+.preview .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
 .none{padding-top:40px;padding-bottom:40px}
 @media(max-width:600px){table{font-size:.82rem}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;color:var(--ink-soft)}.stack td:empty{display:none}}
 </style>
@@ -84,6 +96,25 @@ td.d{white-space:nowrap}
     <p class="msg" id="loginMsg" role="status"></p>
   </form>
 </section>
+
+<main class="wrap none" id="adminView" hidden>
+  <div class="homehead">
+    <div><h1>Your clients</h1><p class="muted" id="clientCount" role="status" style="margin:8px 0 0">Loading your clients.</p></div>
+    <a class="btn" href="admin.html?new=1">Add a client</a>
+  </div>
+  <div class="clients" id="clientList"></div>
+</main>
+
+<section class="wrap none" id="adminVerify" hidden>
+  <div class="card">
+    <h1 style="font-size:1.5rem">Confirm your email to see your clients</h1>
+    <p class="muted">You're signed in as the Senba admin. Send yourself the link, click it, then refresh this page.</p>
+    <button class="btn" id="sendVerify" type="button">Send confirmation link</button>
+    <p class="msg" id="verifyMsg" role="status"></p>
+  </div>
+</section>
+
+<div class="preview" id="previewBar" hidden><div class="wrap"><span>You're seeing what <b id="previewName"></b> sees.</span><button class="btn btn-ghost btn-small" id="backToClients" type="button">Back to all clients</button></div></div>
 
 <div id="appView" hidden>
   <div class="sample" id="sampleNote" hidden><div class="wrap"><b>Sample view.</b> These businesses are fictional, so you can see how your tracker works. <span id="sampleUntil">Your real leads replace them with your first Friday update.</span></div></div>
@@ -164,7 +195,7 @@ td.d{white-space:nowrap}
 <footer class="wrap foot">Senba &nbsp;|&nbsp; hellosenba.com</footer>
 
 <script type="module">
-import { firebaseConfig, isConfigured } from './config.js';
+import { firebaseConfig, isConfigured, ADMIN_EMAIL } from './config.js';
 const $ = (id) => document.getElementById(id);
 const show = (id, on) => { $(id).hidden = !on; };
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -226,32 +257,68 @@ else {
 
   A.onAuthStateChanged(auth, async (user) => {
     closeDemo(); demoHtml = '';
-    ['appView', 'demoView', 'noAccess', 'loginView'].forEach((v) => show(v, false));
+    ['appView', 'demoView', 'noAccess', 'adminView', 'adminVerify', 'previewBar', 'loginView'].forEach((v) => show(v, false));
     $('signOut').hidden = !user; $('who').textContent = user ? user.email : '';
     if (!user) { show('loginView', true); return; }
+    if ((user.email || '').toLowerCase() === ADMIN_EMAIL) { await adminHome(user); return; }
     try {
       const q = F.query(F.collection(db, 'portals'), F.where('viewers', 'array-contains', user.email.toLowerCase()));
       const snap = await F.getDocs(q);
       if (snap.empty) { show('noAccess', true); return; }
-      const d = snap.docs[0].data();
-      if (d.demoHtml) {
-        demoHtml = d.demoHtml;
-        $('demoTitle').textContent = d.name || 'Your demo';
-        $('demoPhase').textContent = d.phase || '';
-        document.title = (d.name || 'Client') + ' | Senba';
-        show('demoView', true); return;
-      }
-      leads = Array.isArray(d.leads) ? d.leads : [];
-      $('title').textContent = (d.phase ? d.phase + ': ' : '') + (d.name || 'Your outreach');
-      document.title = (d.name || 'Client') + ' | Senba';
-      $('sampleNote').hidden = !d.sample;
-      if (d.sample && d.sampleUntil) $('sampleUntil').textContent = 'Your real leads replace them on ' + d.sampleUntil + '.';
-      $('updated').textContent = d.updatedAt ? new Date(d.updatedAt).toLocaleString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago', timeZoneName: 'short' }) : 'Not yet';
-      show('appView', true); tiles(); draw();
+      renderClient(snap.docs[0].data());
     } catch (err) {
-      $('noAccessMsg').textContent = 'We couldn\'t load your tracker just now. Please refresh in a minute, or email tiarra@hellosenba.com.';
+      $('noAccessMsg').textContent = 'We couldn\'t load your page just now. Please refresh in a minute, or email tiarra@hellosenba.com.';
       show('noAccess', true);
     }
+  });
+
+  const when = (t) => t ? new Date(t).toLocaleString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago', timeZoneName: 'short' }) : 'Not yet';
+  function renderClient(d) {
+    demoHtml = '';
+    if (d.demoHtml) {
+      demoHtml = d.demoHtml;
+      $('demoTitle').textContent = d.name || 'Your demo';
+      $('demoPhase').textContent = d.phase || '';
+      document.title = (d.name || 'Client') + ' | Senba';
+      show('demoView', true); return;
+    }
+    leads = Array.isArray(d.leads) ? d.leads : [];
+    $('title').textContent = (d.phase ? d.phase + ': ' : '') + (d.name || 'Your outreach');
+    document.title = (d.name || 'Client') + ' | Senba';
+    $('sampleNote').hidden = !d.sample;
+    if (d.sample && d.sampleUntil) $('sampleUntil').textContent = 'Your real leads replace them on ' + d.sampleUntil + '.';
+    $('updated').textContent = when(d.updatedAt);
+    show('appView', true); tiles(); draw();
+  }
+
+  // Admin only: every client in one list. Firestore rules let only the confirmed admin email read them all.
+  async function adminHome(user) {
+    ['adminView', 'adminVerify', 'previewBar', 'appView', 'demoView'].forEach((v) => show(v, false));
+    document.title = 'Your clients | Senba';
+    if (!user.emailVerified) { try { await A.reload(user); } catch (e) { /* offline: fall through */ } }
+    if (!user.emailVerified) { show('adminVerify', true); return; }
+    show('adminView', true);
+    const box = $('clientList');
+    try {
+      await user.getIdToken(true);
+      const snap = await F.getDocs(F.collection(db, 'portals'));
+      const all = snap.docs.map((x) => ({ id: x.id, d: x.data() })).sort((a, b) => (a.d.name || a.id).localeCompare(b.d.name || b.id));
+      $('clientCount').textContent = all.length ? all.length + (all.length === 1 ? ' client' : ' clients') : 'No clients yet. Add your first one to get started.';
+      box.replaceChildren(...all.map(({ id, d }) => {
+        const el = document.createElement('article'); el.className = 'card client';
+        const n = (d.leads || []).length;
+        const kind = d.demoHtml ? 'Demo' : 'Lead tracker, ' + n + (n === 1 ? ' lead' : ' leads') + (d.sample ? ' (sample data)' : '');
+        el.innerHTML = `<h2>${esc(d.name || id)}</h2><p class="muted small">${esc([d.phase, kind].filter(Boolean).join(' | '))}</p><dl><dt>Can sign in</dt><dd>${(d.viewers || []).map(esc).join('<br>') || 'No one yet'}</dd><dt>Last published</dt><dd>${esc(when(d.updatedAt))}</dd></dl><div class="acts"><button class="btn btn-small" type="button">View as client</button><a class="btn btn-ghost btn-small" href="admin.html?client=${encodeURIComponent(id)}">Update</a></div>`;
+        el.querySelector('button').addEventListener('click', () => { show('adminView', false); $('previewName').textContent = d.name || id; show('previewBar', true); renderClient(d); window.scrollTo(0, 0); });
+        return el;
+      }));
+    } catch (e) { box.replaceChildren(); $('clientCount').textContent = 'We couldn\'t load your clients just now (' + (e.code || 'error') + '). Refresh to try again.'; }
+  }
+  $('backToClients').addEventListener('click', () => adminHome(auth.currentUser));
+  $('sendVerify').addEventListener('click', async () => {
+    const m = $('verifyMsg');
+    try { await A.sendEmailVerification(auth.currentUser); m.className = 'msg ok'; m.textContent = 'Sent. Open the email (check spam), click the link, then refresh this page.'; }
+    catch (e) { m.className = 'msg err'; m.textContent = e.code === 'auth/too-many-requests' ? 'Too many tries. Wait a few minutes, or use the last email you received.' : 'Couldn\'t send it (' + e.code + ').'; }
   });
 
   function tiles() {

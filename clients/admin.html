@@ -62,6 +62,7 @@ th{font-size:.78rem;color:var(--ink-soft);position:sticky;top:0;background:var(-
 </section>
 
 <main class="wrap" id="appView" hidden>
+  <p style="margin:0 0 14px"><a href="./">Back to all clients</a></p>
   <h1>Publish a client update</h1>
   <p class="muted" style="margin:0">Every Friday by 3:00 PM CT: copy the client's contacted leads from HQ, paste them here, check the preview, and publish.</p>
   <div class="grid">
@@ -179,6 +180,8 @@ else {
       m.className = 'msg ok'; m.textContent = 'Loaded. Last published ' + (d.updatedAt ? new Date(d.updatedAt).toLocaleString() : 'unknown') + '.';
     } catch (e) { m.className = 'msg err'; m.textContent = 'Couldn\'t load: ' + e.code; }
   });
+  const params = new URLSearchParams(location.search);
+  let isNew = params.has('new'), opened = false;
   $('publish').addEventListener('click', async () => {
     const id = $('clientId').value.trim(); const m = $('pubMsg');
     const viewers = $('viewers').value.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
@@ -189,10 +192,11 @@ else {
     try {
       const ref = F.doc(db, 'portals', id);
       const live = await F.getDoc(ref);
+      if (isNew && live.exists()) { m.className = 'msg err'; m.textContent = 'That client ID is already used by ' + (live.data().name || id) + '. Choose a different one.'; return; }
       // Keep the demo already published unless a new file is chosen.
       const demoHtml = file ? await file.text() : (live.exists() && live.data().demoHtml) || '';
       await F.setDoc(F.doc(db, 'portals', id), { name: $('clientName').value.trim(), phase: $('phase').value.trim(), viewers, demoHtml, leads: parsed, sample: $('isSample').checked, sampleUntil: $('sampleUntil').value.trim(), updatedAt: new Date().toISOString() });
-      $('demoFile').value = '';
+      $('demoFile').value = ''; isNew = false;
       m.className = 'msg ok'; m.textContent = demoHtml ? 'Published. The client sees a View your demo button when they sign in.' : parsed.length ? 'Published ' + parsed.length + ' leads. The client sees them the next time they open the portal.' : 'Published with no leads yet. The client can sign in and will see an empty tracker until the first update.';
     } catch (e) { m.className = 'msg err'; m.textContent = 'Publish failed (' + e.code + '). Make sure you\'re signed in as the confirmed admin email.'; }
     finally { $('publish').disabled = false; }
@@ -204,7 +208,13 @@ else {
     if (!user) { $('loginView').hidden = false; return; }
     if ((user.email || '').toLowerCase() !== ADMIN_EMAIL) { $('loginView').hidden = false; $('loginMsg').className = 'msg err'; $('loginMsg').textContent = 'This page is for the Senba admin only.'; A.signOut(auth); return; }
     if (!user.emailVerified) { $('verifyView').hidden = false; return; }
-    $('appView').hidden = false;
+    user.getIdToken(true).catch(() => {}).then(() => {
+      $('appView').hidden = false;
+      if (opened) return; opened = true;
+      const id = params.get('client');
+      if (isNew) ['clientId', 'clientName', 'phase', 'viewers'].forEach((k) => { $(k).value = ''; });
+      else if (id) { $('clientId').value = id; $('load').click(); }
+    });
   });
 }
 </script>
