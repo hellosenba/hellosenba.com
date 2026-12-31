@@ -49,7 +49,11 @@ td.d{white-space:nowrap}
 .legend h2{font-size:1.15rem;margin-bottom:8px}
 .legend p,.legend li{font-size:.95rem;color:var(--ink-soft);margin:0 0 6px}
 .legend ul{margin:0;padding-left:18px}
-.none{padding:40px 0}
+.demo-full{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--bg)}
+.demo-bar{background:var(--band);padding:8px 16px}
+#demoHost{flex:1;min-height:0}
+#demoHost iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.none{padding-top:40px;padding-bottom:40px}
 @media(max-width:600px){table{font-size:.82rem}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;color:var(--ink-soft)}.stack td:empty{display:none}}
 </style>
 </head>
@@ -128,6 +132,21 @@ td.d{white-space:nowrap}
   </main>
 </div>
 
+<main class="wrap none" id="demoView" hidden>
+  <div class="card">
+    <p class="muted small" id="demoPhase" style="margin:0 0 6px"></p>
+    <h1 id="demoTitle" style="font-size:clamp(1.7rem,3.5vw,2.3rem)">Your demo</h1>
+    <p class="muted">Your demo is ready to explore. The people and records in it are fictional, and nothing you change is saved, so click anything you like.</p>
+    <p style="margin:20px 0 0"><button class="btn" id="openDemo" type="button">View your demo</button></p>
+    <p class="muted small" style="margin:18px 0 0">Questions or changes? Email <a href="mailto:tiarra@hellosenba.com">tiarra@hellosenba.com</a>.</p>
+  </div>
+</main>
+
+<div class="demo-full" id="demoFull" hidden>
+  <div class="demo-bar"><button class="btn btn-small" id="closeDemo" type="button">Back to portal</button></div>
+  <div id="demoHost"></div>
+</div>
+
 <section class="wrap none" id="noAccess" hidden>
   <div class="card">
     <h1 style="font-size:1.5rem">No tracker yet</h1>
@@ -170,6 +189,16 @@ else {
     { k: 'Blocked', label: 'Opted out or bounced', c: '#8A8F90' }
   ];
   const stage = (k) => STAGES.find((s) => s.k === k) || STAGES[0];
+  let demoHtml = '';
+  const closeDemo = () => { $('demoHost').replaceChildren(); show('demoFull', false); };
+  $('openDemo').addEventListener('click', () => {
+    // Sandboxed without same-origin, so a demo can never reach the client's sign-in.
+    const f = document.createElement('iframe');
+    f.title = 'Your demo'; f.setAttribute('sandbox', 'allow-scripts allow-forms allow-modals allow-downloads allow-popups');
+    f.allow = 'clipboard-write'; f.srcdoc = demoHtml;
+    $('demoHost').replaceChildren(f); show('demoFull', true); $('closeDemo').focus();
+  });
+  $('closeDemo').addEventListener('click', () => { closeDemo(); $('openDemo').focus(); });
   let leads = [], view = 'board';
 
   $('loginForm').addEventListener('submit', async (e) => {
@@ -196,7 +225,8 @@ else {
   $('q').addEventListener('input', draw);
 
   A.onAuthStateChanged(auth, async (user) => {
-    ['appView', 'noAccess', 'loginView'].forEach((v) => show(v, false));
+    closeDemo(); demoHtml = '';
+    ['appView', 'demoView', 'noAccess', 'loginView'].forEach((v) => show(v, false));
     $('signOut').hidden = !user; $('who').textContent = user ? user.email : '';
     if (!user) { show('loginView', true); return; }
     try {
@@ -204,6 +234,13 @@ else {
       const snap = await F.getDocs(q);
       if (snap.empty) { show('noAccess', true); return; }
       const d = snap.docs[0].data();
+      if (d.demoHtml) {
+        demoHtml = d.demoHtml;
+        $('demoTitle').textContent = d.name || 'Your demo';
+        $('demoPhase').textContent = d.phase || '';
+        document.title = (d.name || 'Client') + ' | Senba';
+        show('demoView', true); return;
+      }
       leads = Array.isArray(d.leads) ? d.leads : [];
       $('title').textContent = (d.phase ? d.phase + ': ' : '') + (d.name || 'Your outreach');
       document.title = (d.name || 'Client') + ' | Senba';
