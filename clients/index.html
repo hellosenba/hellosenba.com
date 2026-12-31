@@ -7,66 +7,66 @@
 <title>Client Portal | Senba</title>
 <link rel="stylesheet" href="portal.css">
 <style>
-.notice{background:var(--surface);border-bottom:1px solid var(--line)}
-.notice .wrap{display:flex;gap:8px 24px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;font-size:.9rem;color:var(--ink-soft)}
-.notice b{color:var(--ink)}
-.sample{background:var(--accent);color:#123F43}
-.sample .wrap{padding-top:12px;padding-bottom:12px;font-size:.95rem}
-.sample b{font-weight:800}
-.head{padding:30px 0 8px}
-.head h1{font-size:clamp(1.9rem,4vw,2.6rem)}
-.head p{margin:8px 0 0;color:var(--ink-soft);max-width:68ch}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 8px}
-.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.tile .n{font-size:2rem;line-height:1;font-weight:900}
-.tile .l{font-size:.95rem;margin-top:6px;font-weight:700}
-.tile .s{font-size:.82rem;color:var(--ink-soft)}
-.tile.good .n{color:var(--good)}
-.tile.warn .n{color:var(--warn)}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 14px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface)}
-.seg button{border:0;background:none;color:var(--ink);font:inherit;font-weight:700;padding:10px 16px;min-height:44px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--band);color:var(--band-ink)}
+.mast{background:var(--band);color:var(--band-ink);padding:44px 0 calc(40px + 2.6vw);clip-path:polygon(0 0,100% 0,100% calc(100% - 2.6vw),62% 100%,0 calc(100% - 1.4vw))}
+.mast h1{font-size:clamp(2.3rem,6vw,4.4rem)}
+.mast p{margin:14px 0 0;color:var(--band-soft);max-width:62ch;font-size:1.1rem}
+.sample{background:var(--accent);color:var(--accent-ink)}
+.sample .wrap{padding-top:12px;padding-bottom:12px}
+.sample b{font-weight:900}
+.tiles{display:flex;flex-wrap:wrap;gap:22px 48px;margin:32px 0 8px}
+.tile .n{font-size:clamp(2.4rem,5vw,3.4rem);line-height:1;font-weight:900;letter-spacing:-.03em}
+.tile .l{font-weight:700;margin-top:4px}
+.tile .s{display:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin:26px 0 22px}
+.seg{display:inline-flex;gap:20px}
+.seg button{border:0;border-bottom:4px solid transparent;background:none;color:var(--ink-soft);font:inherit;font-weight:800;padding:8px 0;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--accent);color:var(--ink)}
 .tools select{width:auto}
-.tools input{flex:1 1 200px;width:auto}
-.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
-.col{background:color-mix(in srgb,var(--band) 6%,var(--bg));border:1px solid var(--line);border-radius:10px;padding:10px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;min-height:200px}
-.col h3{margin:2px 4px 6px;font-size:.9rem;display:flex;justify-content:space-between;gap:8px}
-.col h3 span{color:var(--ink-soft);font-weight:600}
-.lead{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c,var(--band));border-radius:6px;padding:10px 12px;font-size:.9rem}
-.lead b{display:block;font-size:.98rem}
-.lead .m{color:var(--ink-soft);font-size:.82rem}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.chip{font-size:.75rem;border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--ink-soft)}
-.empty{color:var(--ink-soft);font-size:.85rem;padding:6px}
-.listwrap{display:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:.9rem}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:.8rem;color:var(--ink-soft);background:color-mix(in srgb,var(--band) 6%,var(--bg))}
+.tools input{flex:1 1 220px;width:auto}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,1fr);gap:22px;overflow-x:auto;padding-bottom:16px}
+.col{border-top:5px solid var(--c,var(--ink));padding-top:10px}
+.col h3{font-size:1.05rem;letter-spacing:0;display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
+.lead{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.35}
+.lead b{display:block;font-weight:800}
+.lead .m{color:var(--ink-soft);font-size:.95rem}
+.lead .note{display:block;margin-top:4px;font-size:.95rem}
+.empty{color:var(--ink-soft);padding:12px 0}
+.listwrap{display:none;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:13px 16px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:800;border-bottom:3px solid var(--ink)}
 td.d{white-space:nowrap}
-.st{display:inline-block;border-radius:4px;padding:2px 8px;font-size:.75rem;font-weight:800;color:#fff;background:var(--c,var(--band));white-space:nowrap}
-.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:28px 0}
-.legend h2{font-size:1.15rem;margin-bottom:8px}
-.legend p,.legend li{font-size:.95rem;color:var(--ink-soft);margin:0 0 6px}
+.st{font-weight:800;white-space:nowrap}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 40px;margin:56px 0 0}
+.legend h2{font-size:1.25rem;margin-bottom:8px}
+.legend p,.legend li{color:var(--ink-soft);margin:0 0 6px}
 .legend ul{margin:0;padding-left:18px}
+.none{padding-top:56px;padding-bottom:40px}
+.none .card{max-width:640px}
 .demo-full{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--bg)}
-.demo-bar{background:var(--band);padding:8px 16px}
+.demo-bar{background:var(--band);color:#fff;padding:4px 18px}
 #demoHost{flex:1;min-height:0}
 #demoHost iframe{display:block;width:100%;height:100%;border:0;background:#fff}
-.clients{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px;margin-top:22px}
-.client{display:flex;flex-direction:column}
-.client h2{font-size:1.35rem}
-.client p{margin:6px 0 0}
-.client dl{margin:14px 0 18px;font-size:.92rem}
-.client dt{font-weight:700}
-.client dd{margin:0 0 8px;color:var(--ink-soft);overflow-wrap:anywhere}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
-.homehead{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between}
-.homehead h1{font-size:clamp(1.9rem,4vw,2.6rem)}
-.preview{background:var(--accent);color:#123F43}
-.preview .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
-.none{padding-top:40px;padding-bottom:40px}
-@media(max-width:600px){table{font-size:.82rem}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;color:var(--ink-soft)}.stack td:empty{display:none}}
+.demo-page{flex:1;background:var(--band);color:#fff;display:grid;align-items:center;overflow:hidden;position:relative}
+.demo-page .wrap{position:relative;padding-top:64px;padding-bottom:64px}
+.demo-page h1{font-size:clamp(2.8rem,8vw,6rem);max-width:12ch}
+.demo-page p{max-width:46ch;font-size:1.15rem;color:var(--band-soft);margin:20px 0 0}
+.demo-page .btn{margin-top:32px;font-size:1.15rem}
+.demo-page>svg{position:absolute;right:-8%;bottom:-12%;width:58%;fill:#1C5257}
+.homehead{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;padding-bottom:26px}
+.homehead h1{font-size:clamp(2.6rem,7vw,4.8rem)}
+.homehead p{margin:10px 0 0;font-size:1.1rem}
+.client{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.25fr) minmax(0,.8fr) auto;gap:8px 32px;align-items:center;padding:24px 0;border-top:3px solid var(--ink)}
+.clients .client:last-child{border-bottom:3px solid var(--ink)}
+.client h2{font-size:clamp(1.5rem,2.6vw,2rem)}
+.client p{margin:6px 0 0;color:var(--ink-soft)}
+.client .in{overflow-wrap:anywhere;font-size:.98rem}
+.client .up{color:var(--ink-soft);font-size:.98rem}
+.acts{display:flex;gap:22px}
+.preview{background:var(--accent);color:var(--accent-ink)}
+.preview .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;padding-top:4px;padding-bottom:4px}
+@media(max-width:860px){.client{grid-template-columns:1fr}.demo-page>svg{width:110%;opacity:.7}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--ink-soft)}.stack td:empty{display:none}.tiles{display:grid;grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -84,8 +84,9 @@ td.d{white-space:nowrap}
 </header>
 
 <section class="login" id="loginView" hidden>
-  <form class="card" id="loginForm" novalidate>
-    <h1>Client portal</h1>
+  <div class="art" aria-hidden="true"><svg viewBox="0 0 143.2 100"><path d="M0.0,55.3 L28.3,64.2 L30.6,79.4Z"/><path d="M22.3,0.0 L63.6,50.6 L34.7,80.5Z"/><path d="M37.1,83.6 L64.9,54.8 L88.9,77.9 L84.3,100.0Z"/><path d="M104.0,10.6 L89.9,73.5 L66.2,50.7Z"/><path d="M92.9,77.9 L105.7,49.4 L111.0,42.2 L121.4,46.8 L106.3,81.2 L88.6,98.2Z"/><path class="head" d="M113.4,39.0 L125.5,28.4 L143.2,52.1Z"/></svg></div>
+  <div class="side"><form id="loginForm" novalidate>
+    <h1>Client login</h1>
     <label for="email">Email</label>
     <input id="email" type="email" autocomplete="username" required>
     <label for="password">Password</label>
@@ -94,7 +95,7 @@ td.d{white-space:nowrap}
     <div style="margin-top:18px"><button class="btn" id="signIn" type="submit">Sign in</button></div>
     <button class="linkbtn" id="forgot" type="button">Forgot your password? Set a new one</button>
     <p class="msg" id="loginMsg" role="status"></p>
-  </form>
+  </form></div>
 </section>
 
 <main class="wrap none" id="adminView" hidden>
@@ -107,7 +108,7 @@ td.d{white-space:nowrap}
 
 <section class="wrap none" id="adminVerify" hidden>
   <div class="card">
-    <h1 style="font-size:1.5rem">Confirm your email to see your clients</h1>
+    <h1 style="font-size:clamp(2rem,5vw,3rem)">Confirm your email to see your clients</h1>
     <p class="muted">You're signed in as the Senba admin. Send yourself the link, click it, then refresh this page.</p>
     <button class="btn" id="sendVerify" type="button">Send confirmation link</button>
     <p class="msg" id="verifyMsg" role="status"></p>
@@ -118,16 +119,13 @@ td.d{white-space:nowrap}
 
 <div id="appView" hidden>
   <div class="sample" id="sampleNote" hidden><div class="wrap"><b>Sample view.</b> These businesses are fictional, so you can see how your tracker works. <span id="sampleUntil">Your real leads replace them with your first Friday update.</span></div></div>
-  <div class="notice"><div class="wrap">
-    <span><b>Updated every Friday at 3:00 PM CT.</b></span>
-    <span>Last update: <b id="updated">Not yet</b></span>
-  </div></div>
+  <header class="mast"><div class="wrap">
+    <h1 id="title">Your outreach</h1>
+    <p id="sub">Everyone we've reached for you, where they stand, and what happened this week. Updated every Friday at 3:00 PM CT.</p>
+    <p>Last update: <span id="updated">Not yet</span></p>
+  </div></header>
   <main class="wrap">
-    <section class="head">
-      <h1 id="title">Your outreach</h1>
-      <p id="sub">Every agent, team lead and broker we've reached for you, where they stand, and what happened this week.</p>
-      <div class="tiles" id="tiles"></div>
-    </section>
+    <div class="tiles" id="tiles"></div>
     <section id="content">
       <div class="tools">
         <div class="seg" role="group" aria-label="View">
@@ -163,31 +161,31 @@ td.d{white-space:nowrap}
   </main>
 </div>
 
-<main class="wrap none" id="demoView" hidden>
-  <div class="card">
-    <p class="muted small" id="demoPhase" style="margin:0 0 6px"></p>
-    <h1 id="demoTitle" style="font-size:clamp(1.7rem,3.5vw,2.3rem)">Your demo</h1>
-    <p class="muted">Your demo is ready to explore. The people and records in it are fictional, and nothing you change is saved, so click anything you like.</p>
-    <p style="margin:20px 0 0"><button class="btn" id="openDemo" type="button">View your demo</button></p>
-    <p class="muted small" style="margin:18px 0 0">Questions or changes? Email <a href="mailto:tiarra@hellosenba.com">tiarra@hellosenba.com</a>.</p>
+<main class="demo-page" id="demoView" hidden>
+  <svg viewBox="0 0 143.2 100" aria-hidden="true"><use href="#crane"/></svg>
+  <div class="wrap">
+    <h1 id="demoTitle">Your demo</h1>
+    <p><span id="demoPhase" hidden></span>Click anything you like. The people and records are fictional, and nothing you change is saved.</p>
+    <button class="btn" id="openDemo" type="button">View your demo</button>
+    <p>Questions or changes? Email <a href="mailto:tiarra@hellosenba.com">tiarra@hellosenba.com</a>.</p>
   </div>
 </main>
 
 <div class="demo-full" id="demoFull" hidden>
-  <div class="demo-bar"><button class="btn btn-small" id="closeDemo" type="button">Back to portal</button></div>
+  <div class="demo-bar"><button class="textbtn" id="closeDemo" type="button">Back to portal</button></div>
   <div id="demoHost"></div>
 </div>
 
 <section class="wrap none" id="noAccess" hidden>
   <div class="card">
-    <h1 style="font-size:1.5rem">No tracker yet</h1>
+    <h1 style="font-size:clamp(2rem,5vw,3rem)">No tracker yet</h1>
     <p class="muted" id="noAccessMsg">Your account is signed in, but there's no tracker shared with it yet. If you think this is a mistake, email tiarra@hellosenba.com.</p>
   </div>
 </section>
 
 <section class="wrap none" id="notReady" hidden>
   <div class="card">
-    <h1 style="font-size:1.5rem">The client portal is being set up</h1>
+    <h1 style="font-size:clamp(2rem,5vw,3rem)">The client portal is being set up</h1>
     <p class="muted">Please check back soon.</p>
   </div>
 </section>
@@ -305,10 +303,11 @@ else {
       const all = snap.docs.map((x) => ({ id: x.id, d: x.data() })).sort((a, b) => (a.d.name || a.id).localeCompare(b.d.name || b.id));
       $('clientCount').textContent = all.length ? all.length + (all.length === 1 ? ' client' : ' clients') : 'No clients yet. Add your first one to get started.';
       box.replaceChildren(...all.map(({ id, d }) => {
-        const el = document.createElement('article'); el.className = 'card client';
+        const el = document.createElement('article'); el.className = 'client';
         const n = (d.leads || []).length;
-        const kind = d.demoHtml ? 'Demo' : 'Lead tracker, ' + n + (n === 1 ? ' lead' : ' leads') + (d.sample ? ' (sample data)' : '');
-        el.innerHTML = `<h2>${esc(d.name || id)}</h2><p class="muted small">${esc([d.phase, kind].filter(Boolean).join(' | '))}</p><dl><dt>Can sign in</dt><dd>${(d.viewers || []).map(esc).join('<br>') || 'No one yet'}</dd><dt>Last published</dt><dd>${esc(when(d.updatedAt))}</dd></dl><div class="acts"><button class="btn btn-small" type="button">View as client</button><a class="btn btn-ghost btn-small" href="admin.html?client=${encodeURIComponent(id)}">Update</a></div>`;
+        const kind = d.demoHtml ? (d.phase || 'Demo') : n ? n + (d.sample ? ' sample' : '') + (n === 1 ? ' lead' : ' leads') + (d.phase ? ', ' + d.phase : '') : (d.phase || 'No leads yet');
+        const day = d.updatedAt ? new Date(d.updatedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/Chicago' }) : '';
+        el.innerHTML = `<div><h2>${esc(d.name || id)}</h2><p>${esc(kind)}</p></div><div class="in">${(d.viewers || []).map(esc).join('<br>') || 'No login yet'}</div><div class="up">${day ? 'Updated ' + esc(day) : 'Not published'}</div><div class="acts"><button class="textbtn" type="button">View as client</button><a class="textbtn" href="admin.html?client=${encodeURIComponent(id)}">Update</a></div>`;
         el.querySelector('button').addEventListener('click', () => { show('adminView', false); $('previewName').textContent = d.name || id; show('previewBar', true); renderClient(d); window.scrollTo(0, 0); });
         return el;
       }));
@@ -340,8 +339,8 @@ else {
   function draw() {
     const R = rows();
     $('board').innerHTML = STAGES.map((st) => { const it = R.filter((l) => (l.status || 'Contacted') === st.k);
-      return `<div class="col"><h3>${esc(st.label)} <span>${it.length}</span></h3>${it.length ? it.map((l) => `<div class="lead" style="--c:${st.c}"><b>${esc(l.business)}</b><span class="m">${esc(l.city)}</span><div class="chips">${l.type ? `<span class="chip">${esc(l.type)}</span>` : ''}${l.latest ? `<span class="chip">${esc(l.latest)}</span>` : ''}</div></div>`).join('') : '<div class="empty">None yet</div>'}</div>`; }).join('');
-    $('rows').innerHTML = R.map((l) => { const st = stage(l.status); return `<tr><td><b>${esc(l.business)}</b></td><td>${esc(l.contact)}</td><td>${esc(l.type)}</td><td>${esc(l.city)}</td><td class="d">${esc(l.email1)}</td><td class="d">${esc(l.followup1)}</td><td class="d">${esc(l.followup2)}</td><td><span class="st" style="--c:${st.c}">${esc(st.label)}</span></td><td>${esc(l.latest)}</td></tr>`; }).join('') || '<tr><td colspan="9">No leads yet. Your first ones appear after the first Friday update.</td></tr>';
+      return `<div class="col" style="--c:${st.c}"><h3>${esc(st.label)} <span>${it.length}</span></h3>${it.length ? it.map((l) => `<div class="lead"><b>${esc(l.business)}</b><span class="m">${esc([l.type, l.city].filter(Boolean).join(", "))}</span>${l.latest ? `<span class="note">${esc(l.latest)}</span>` : ''}</div>`).join('') : '<div class="empty">None yet</div>'}</div>`; }).join('');
+    $('rows').innerHTML = R.map((l) => { const st = stage(l.status); return `<tr><td><b>${esc(l.business)}</b></td><td>${esc(l.contact)}</td><td>${esc(l.type)}</td><td>${esc(l.city)}</td><td class="d">${esc(l.email1)}</td><td class="d">${esc(l.followup1)}</td><td class="d">${esc(l.followup2)}</td><td><span class="st" style="color:${st.c}">${esc(st.label)}</span></td><td>${esc(l.latest)}</td></tr>`; }).join('') || '<tr><td colspan="9">No leads yet. Your first ones appear after the first Friday update.</td></tr>';
     $('board').style.display = view === 'board' ? 'grid' : 'none';
     $('list').style.display = view === 'list' ? 'block' : 'none';
     $('vBoard').setAttribute('aria-pressed', view === 'board');

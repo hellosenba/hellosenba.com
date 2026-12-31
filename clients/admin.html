@@ -7,18 +7,18 @@
 <title>Publish Client Update | Senba</title>
 <link rel="stylesheet" href="portal.css">
 <style>
-main{padding:30px 0 20px}
-main h1{font-size:clamp(1.7rem,3.5vw,2.3rem);margin-bottom:6px}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:18px}
+main.wrap{padding-top:36px;padding-bottom:20px}
+main h1{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px;margin-top:28px}
 @media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.prev{margin-top:14px;max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+.prev{margin-top:14px;max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:0}
 table{border-collapse:collapse;width:100%;font-size:.85rem}
 th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
 th{font-size:.78rem;color:var(--ink-soft);position:sticky;top:0;background:var(--surface)}
 .counts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.counts span{border:1px solid var(--line);border-radius:4px;padding:2px 8px;font-size:.82rem}
-.step{font-size:.8rem;font-weight:800;letter-spacing:.02em;color:var(--ink-soft)}
+.counts span{font-weight:700;margin-right:10px}
+.step{font-size:1.5rem;font-weight:900;letter-spacing:-.02em;margin:0}
 </style>
 </head>
 <body>
@@ -49,12 +49,12 @@ th{font-size:.78rem;color:var(--ink-soft);position:sticky;top:0;background:var(-
 </section>
 
 <section class="wrap none" id="notReady" hidden style="padding:40px 0">
-  <div class="card"><h1 style="font-size:1.5rem">Not set up yet</h1><p class="muted">Add the Firebase settings to clients/config.js first.</p></div>
+  <div class="card"><h1 style="font-size:clamp(2rem,5vw,3rem)">Not set up yet</h1><p class="muted">Add the Firebase settings to clients/config.js first.</p></div>
 </section>
 
 <section class="wrap" id="notAdminView" hidden style="padding-top:40px;padding-bottom:40px">
   <div class="card">
-    <h1 style="font-size:1.5rem">This page is for the Senba admin</h1>
+    <h1 style="font-size:clamp(2rem,5vw,3rem)">This page is for the Senba admin</h1>
     <p class="muted">You're signed in as <b id="notAdminEmail"></b>. To manage clients, sign out and sign in with the admin email.</p>
     <a class="btn" href="./">Go to your client page</a>
   </div>
@@ -62,7 +62,7 @@ th{font-size:.78rem;color:var(--ink-soft);position:sticky;top:0;background:var(-
 
 <section class="wrap" id="verifyView" hidden style="padding:40px 0">
   <div class="card">
-    <h1 style="font-size:1.5rem">Confirm your email first</h1>
+    <h1 style="font-size:clamp(2rem,5vw,3rem)">Confirm your email first</h1>
     <p class="muted">Publishing is locked until this admin email is confirmed. Send yourself the link, click it, then come back and refresh this page.</p>
     <div class="row"><button class="btn" id="sendVerify" type="button">Send confirmation link</button></div>
     <p class="msg" id="verifyMsg" role="status"></p>
@@ -75,7 +75,7 @@ th{font-size:.78rem;color:var(--ink-soft);position:sticky;top:0;background:var(-
   <p class="muted" style="margin:0">Every Friday by 3:00 PM CT: copy the client's contacted leads from HQ, paste them here, check the preview, and publish.</p>
   <div class="grid">
     <div class="card">
-      <p class="step">1. CLIENT</p>
+      <p class="step">1. Client</p>
       <label for="clientId">Client ID</label>
       <input id="clientId" value="accugeeks" autocomplete="off">
       <label for="clientName">Client name, as the client sees it</label>
@@ -90,7 +90,7 @@ th{font-size:.78rem;color:var(--ink-soft);position:sticky;top:0;background:var(-
       <p class="msg" id="loadMsg" role="status"></p>
     </div>
     <div class="card">
-      <p class="step">2. PASTE FROM HQ</p>
+      <p class="step">2. Paste from HQ</p>
       <label for="csv">In HQ, open the client's Leads tab and press "Copy for client portal," then paste here</label>
       <textarea id="csv" spellcheck="false" placeholder="business,contact,type,city,email1,followup1,followup2,status,latest"></textarea>
       <div class="row"><button class="btn btn-ghost btn-small" id="loadSample" type="button">Load sample data</button></div>
@@ -101,7 +101,7 @@ th{font-size:.78rem;color:var(--ink-soft);position:sticky;top:0;background:var(-
     </div>
   </div>
   <div class="card" style="margin-top:16px">
-    <p class="step">3. CHECK AND PUBLISH</p>
+    <p class="step">3. Check and publish</p>
     <div class="prev"><table><thead><tr><th>Business</th><th>Type</th><th>City</th><th>Email 1</th><th>Follow-up 1</th><th>Follow-up 2</th><th>Status</th><th>Latest</th></tr></thead><tbody id="rows"><tr><td colspan="8" class="muted">Paste leads above to preview them.</td></tr></tbody></table></div>
     <div class="row"><button class="btn" id="publish" type="button">Publish to client</button></div>
     <p class="msg" id="pubMsg" role="status"></p>
