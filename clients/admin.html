@@ -88,7 +88,7 @@ th{font-size:.78rem;color:var(--ink-soft);position:sticky;top:0;background:var(-
   <div class="card" style="margin-top:16px">
     <p class="step">3. CHECK AND PUBLISH</p>
     <div class="prev"><table><thead><tr><th>Business</th><th>Type</th><th>City</th><th>Email 1</th><th>Follow-up 1</th><th>Follow-up 2</th><th>Status</th><th>Latest</th></tr></thead><tbody id="rows"><tr><td colspan="8" class="muted">Paste leads above to preview them.</td></tr></tbody></table></div>
-    <div class="row"><button class="btn" id="publish" type="button" disabled>Publish to client</button></div>
+    <div class="row"><button class="btn" id="publish" type="button">Publish to client</button></div>
     <p class="msg" id="pubMsg" role="status"></p>
   </div>
 </main>
@@ -134,7 +134,7 @@ function preview() {
   $('rows').innerHTML = parsed.length ? parsed.map((l) => `<tr><td>${esc(l.business)}</td><td>${esc(l.type)}</td><td>${esc(l.city)}</td><td>${esc(l.email1)}</td><td>${esc(l.followup1)}</td><td>${esc(l.followup2)}</td><td>${esc(l.status)}</td><td>${esc(l.latest)}</td></tr>`).join('') : '<tr><td colspan="8" class="muted">Paste leads above to preview them.</td></tr>';
   const c = {}; parsed.forEach((l) => { c[l.status] = (c[l.status] || 0) + 1; });
   $('counts').innerHTML = parsed.length ? `<span><b>${parsed.length}</b> leads</span>` + STATUSES.filter((s) => c[s]).map((s) => `<span>${esc(s)}: ${c[s]}</span>`).join('') : '';
-  $('publish').disabled = !parsed.length;
+  $('publish').disabled = false;
 }
 $('csv').addEventListener('input', preview);
 
@@ -178,7 +178,7 @@ else {
     $('publish').disabled = true;
     try {
       await F.setDoc(F.doc(db, 'portals', id), { name: $('clientName').value.trim(), phase: $('phase').value.trim(), viewers, leads: parsed, updatedAt: new Date().toISOString() });
-      m.className = 'msg ok'; m.textContent = 'Published ' + parsed.length + ' leads. The client sees them the next time they open the portal.';
+      m.className = 'msg ok'; m.textContent = parsed.length ? 'Published ' + parsed.length + ' leads. The client sees them the next time they open the portal.' : 'Published with no leads yet. The client can sign in and will see an empty tracker until the first update.';
     } catch (e) { m.className = 'msg err'; m.textContent = 'Publish failed (' + e.code + '). Make sure you\'re signed in as the confirmed admin email.'; }
     finally { $('publish').disabled = false; }
   });
