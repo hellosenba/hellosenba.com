@@ -82,6 +82,10 @@ th{font-size:.78rem;color:var(--ink-soft);position:sticky;top:0;background:var(-
       <p class="step">2. PASTE FROM HQ</p>
       <label for="csv">In HQ, open the client's Leads tab and press "Copy for client portal," then paste here</label>
       <textarea id="csv" spellcheck="false" placeholder="business,contact,type,city,email1,followup1,followup2,status,latest"></textarea>
+      <div class="row"><button class="btn btn-ghost btn-small" id="loadSample" type="button">Load sample data</button></div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="isSample" style="width:auto"> Show as sample data (fictional businesses, with a banner)</label>
+      <label for="sampleUntil">Real data starts</label>
+      <input id="sampleUntil" value="Friday, January 8">
       <div class="counts" id="counts"></div>
     </div>
   </div>
@@ -136,7 +140,9 @@ function preview() {
   $('counts').innerHTML = parsed.length ? `<span><b>${parsed.length}</b> leads</span>` + STATUSES.filter((s) => c[s]).map((s) => `<span>${esc(s)}: ${c[s]}</span>`).join('') : '';
   $('publish').disabled = false;
 }
-$('csv').addEventListener('input', preview);
+$('csv').addEventListener('input', () => { $('isSample').checked = false; preview(); });
+const SAMPLE_CSV = "business,contact,type,city,email1,followup1,followup2,status,latest\n\"Northlake Realty Team\",\"\",\"Team lead\",\"McKinney\",\"Jan 4\",\"Jan 7\",\"\",\"Replied\",\"Asked for the 2-minute check link\"\n\"Cedar Point Agents\",\"\",\"Team lead\",\"Frisco\",\"Jan 4\",\"Jan 7\",\"\",\"Call booked\",\"Call Tue, Jan 12, 10:00 AM\"\n\"Harbor Lane Homes\",\"\",\"Agent\",\"Plano\",\"Jan 4\",\"Jan 7\",\"\",\"Followed up\",\"No reply yet\"\n\"Blue Prairie Realty\",\"\",\"Broker\",\"Rockwall\",\"Jan 4\",\"Jan 7\",\"\",\"Followed up\",\"No reply yet\"\n\"Meadow Gate Group\",\"\",\"Team lead\",\"Allen\",\"Jan 5\",\"Jan 8\",\"\",\"Followed up\",\"No reply yet\"\n\"Stonebridge Realty\",\"\",\"Broker\",\"Denton\",\"Jan 5\",\"\",\"\",\"Blocked\",\"Opted out Jan 6\"\n\"Willow Creek Agents\",\"\",\"Agent\",\"Celina\",\"Jan 5\",\"Jan 8\",\"\",\"Replied\",\"Wants to talk after Jan 15\"\n\"Red Oak Property Team\",\"\",\"Team lead\",\"Southlake\",\"Jan 6\",\"\",\"\",\"Contacted\",\"Email 1 sent\"\n\"Lone Star Key Realty\",\"\",\"Agent\",\"Fort Worth\",\"Jan 6\",\"\",\"\",\"Blocked\",\"Bounced Jan 6\"\n\"Trinity Bend Brokers\",\"\",\"Broker\",\"Arlington\",\"Jan 6\",\"\",\"\",\"Contacted\",\"Email 1 sent\"\n\"Summit Row Realty\",\"\",\"Agent\",\"Prosper\",\"Jan 7\",\"\",\"\",\"Contacted\",\"Email 1 sent\"\n\"Pecan Hollow Team\",\"\",\"Team lead\",\"Wylie\",\"Jan 7\",\"\",\"\",\"Contacted\",\"Email 1 sent\"";
+$('loadSample').addEventListener('click', () => { $('csv').value = SAMPLE_CSV; $('isSample').checked = true; preview(); });
 
 if (!isConfigured()) { $('notReady').hidden = false; }
 else {
@@ -165,7 +171,7 @@ else {
       const s = await F.getDoc(F.doc(db, 'portals', id));
       if (!s.exists()) { m.className = 'msg'; m.textContent = 'Nothing published for this client yet.'; return; }
       const d = s.data();
-      $('clientName').value = d.name || ''; $('phase').value = d.phase || ''; $('viewers').value = (d.viewers || []).join(', ');
+      $('clientName').value = d.name || ''; $('phase').value = d.phase || ''; $('viewers').value = (d.viewers || []).join(', '); $('isSample').checked = !!d.sample; if (d.sampleUntil) $('sampleUntil').value = d.sampleUntil;
       $('csv').value = [FIELDS.join(',')].concat((d.leads || []).map((l) => FIELDS.map((k) => '"' + String(l[k] || '').replace(/"/g, '""') + '"').join(','))).join('\n');
       preview();
       m.className = 'msg ok'; m.textContent = 'Loaded. Last published ' + (d.updatedAt ? new Date(d.updatedAt).toLocaleString() : 'unknown') + '.';
@@ -177,7 +183,7 @@ else {
     if (!id || !viewers.length) { m.className = 'msg err'; m.textContent = 'Add a client ID and at least one client email.'; return; }
     $('publish').disabled = true;
     try {
-      await F.setDoc(F.doc(db, 'portals', id), { name: $('clientName').value.trim(), phase: $('phase').value.trim(), viewers, leads: parsed, updatedAt: new Date().toISOString() });
+      await F.setDoc(F.doc(db, 'portals', id), { name: $('clientName').value.trim(), phase: $('phase').value.trim(), viewers, leads: parsed, sample: $('isSample').checked, sampleUntil: $('sampleUntil').value.trim(), updatedAt: new Date().toISOString() });
       m.className = 'msg ok'; m.textContent = parsed.length ? 'Published ' + parsed.length + ' leads. The client sees them the next time they open the portal.' : 'Published with no leads yet. The client can sign in and will see an empty tracker until the first update.';
     } catch (e) { m.className = 'msg err'; m.textContent = 'Publish failed (' + e.code + '). Make sure you\'re signed in as the confirmed admin email.'; }
     finally { $('publish').disabled = false; }
