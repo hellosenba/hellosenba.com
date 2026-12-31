@@ -10,6 +10,9 @@
 .notice{background:var(--surface);border-bottom:1px solid var(--line)}
 .notice .wrap{display:flex;gap:8px 24px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;font-size:.9rem;color:var(--ink-soft)}
 .notice b{color:var(--ink)}
+.sample{background:var(--accent);color:#123F43}
+.sample .wrap{padding-top:12px;padding-bottom:12px;font-size:.95rem}
+.sample b{font-weight:800}
 .head{padding:30px 0 8px}
 .head h1{font-size:clamp(1.9rem,4vw,2.6rem)}
 .head p{margin:8px 0 0;color:var(--ink-soft);max-width:68ch}
@@ -79,6 +82,7 @@ td.d{white-space:nowrap}
 </section>
 
 <div id="appView" hidden>
+  <div class="sample" id="sampleNote" hidden><div class="wrap"><b>Sample view.</b> These businesses are fictional, so you can see how your tracker works. <span id="sampleUntil">Your real leads replace them with your first Friday update.</span></div></div>
   <div class="notice"><div class="wrap">
     <span><b>Updated every Friday at 3:00 PM CT.</b></span>
     <span>Last update: <b id="updated">Not yet</b></span>
@@ -200,6 +204,8 @@ else {
       leads = Array.isArray(d.leads) ? d.leads : [];
       $('title').textContent = (d.phase ? d.phase + ': ' : '') + (d.name || 'Your outreach');
       document.title = (d.name || 'Client') + ' | Senba';
+      $('sampleNote').hidden = !d.sample;
+      if (d.sample && d.sampleUntil) $('sampleUntil').textContent = 'Your real leads replace them on ' + d.sampleUntil + '.';
       $('updated').textContent = d.updatedAt ? new Date(d.updatedAt).toLocaleString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago', timeZoneName: 'short' }) : 'Not yet';
       show('appView', true); tiles(); draw();
     } catch (err) {
