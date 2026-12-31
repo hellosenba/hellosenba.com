@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Client Portal | Senba</title>
+<link rel="stylesheet" href="portal.css">
+<style>
+.notice{background:var(--surface);border-bottom:1px solid var(--line)}
+.notice .wrap{display:flex;gap:8px 24px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;font-size:.9rem;color:var(--ink-soft)}
+.notice b{color:var(--ink)}
+.head{padding:30px 0 8px}
+.head h1{font-size:clamp(1.9rem,4vw,2.6rem)}
+.head p{margin:8px 0 0;color:var(--ink-soft);max-width:68ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 8px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .n{font-size:2rem;line-height:1;font-weight:900}
+.tile .l{font-size:.95rem;margin-top:6px;font-weight:700}
+.tile .s{font-size:.82rem;color:var(--ink-soft)}
+.tile.good .n{color:var(--good)}
+.tile.warn .n{color:var(--warn)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--ink);font:inherit;font-weight:700;padding:10px 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--band);color:var(--band-ink)}
+.tools select{width:auto}
+.tools input{flex:1 1 200px;width:auto}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
+.col{background:color-mix(in srgb,var(--band) 6%,var(--bg));border:1px solid var(--line);border-radius:10px;padding:10px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;min-height:200px}
+.col h3{margin:2px 4px 6px;font-size:.9rem;display:flex;justify-content:space-between;gap:8px}
+.col h3 span{color:var(--ink-soft);font-weight:600}
+.lead{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c,var(--band));border-radius:6px;padding:10px 12px;font-size:.9rem}
+.lead b{display:block;font-size:.98rem}
+.lead .m{color:var(--ink-soft);font-size:.82rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:.75rem;border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--ink-soft)}
+.empty{color:var(--ink-soft);font-size:.85rem;padding:6px}
+.listwrap{display:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.8rem;color:var(--ink-soft);background:color-mix(in srgb,var(--band) 6%,var(--bg))}
+td.d{white-space:nowrap}
+.st{display:inline-block;border-radius:4px;padding:2px 8px;font-size:.75rem;font-weight:800;color:#fff;background:var(--c,var(--band));white-space:nowrap}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:28px 0}
+.legend h2{font-size:1.15rem;margin-bottom:8px}
+.legend p,.legend li{font-size:.95rem;color:var(--ink-soft);margin:0 0 6px}
+.legend ul{margin:0;padding-left:18px}
+.none{padding:40px 0}
+@media(max-width:600px){table{font-size:.82rem}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;color:var(--ink-soft)}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="crane" viewBox="0 0 143.2 100">
+    <path d="M0.0,55.3 L28.3,64.2 L30.6,79.4Z"/><path d="M22.3,0.0 L63.6,50.6 L34.7,80.5Z"/><path d="M37.1,83.6 L64.9,54.8 L88.9,77.9 L84.3,100.0Z"/><path d="M104.0,10.6 L89.9,73.5 L66.2,50.7Z"/><path d="M92.9,77.9 L105.7,49.4 L111.0,42.2 L121.4,46.8 L106.3,81.2 L88.6,98.2Z"/><path d="M113.4,39.0 L125.5,28.4 L143.2,52.1Z"/>
+  </symbol>
+</svg>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Senba home"><svg viewBox="0 0 143.2 100" aria-hidden="true"><use href="#crane"/></svg>Senba</a>
+    <span class="who" id="who"></span>
+    <button class="btn btn-ghost btn-small" id="signOut" type="button" hidden>Sign out</button>
+  </div>
+</header>
+
+<section class="login" id="loginView" hidden>
+  <form class="card" id="loginForm" novalidate>
+    <h1>Client portal</h1>
+    <p class="muted small" style="margin:0">Sign in to see your live outreach tracker.</p>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <div style="margin-top:18px"><button class="btn" id="signIn" type="submit">Sign in</button></div>
+    <button class="linkbtn" id="forgot" type="button">Forgot your password? Set a new one</button>
+    <p class="msg" id="loginMsg" role="status"></p>
+  </form>
+</section>
+
+<div id="appView" hidden>
+  <div class="notice"><div class="wrap">
+    <span><b>Updated every Friday at 3:00 PM CT.</b></span>
+    <span>Last update: <b id="updated">Not yet</b></span>
+  </div></div>
+  <main class="wrap">
+    <section class="head">
+      <h1 id="title">Your outreach</h1>
+      <p id="sub">Every agent, team lead and broker we've reached for you, where they stand, and what happened this week.</p>
+      <div class="tiles" id="tiles"></div>
+    </section>
+    <section id="content">
+      <div class="tools">
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" id="vBoard" aria-pressed="true">Pipeline</button>
+          <button type="button" id="vList" aria-pressed="false">List</button>
+        </div>
+        <select id="fType" aria-label="Filter by type"><option value="">All types</option><option>Agent</option><option>Team lead</option><option>Broker</option></select>
+        <input id="q" type="search" placeholder="Search business or city" aria-label="Search">
+      </div>
+      <div id="board" class="board" aria-live="polite"></div>
+      <div id="list" class="listwrap">
+        <table class="stack"><thead><tr><th>Business</th><th>Contact</th><th>Type</th><th>City</th><th>Email 1</th><th>Follow-up 1</th><th>Follow-up 2</th><th>Status</th><th>Latest</th></tr></thead><tbody id="rows"></tbody></table>
+      </div>
+    </section>
+    <section class="legend">
+      <div class="card">
+        <h2>How each lead is reached</h2>
+        <ul>
+          <li><b>Email 1:</b> a short introduction written for their role.</li>
+          <li><b>Follow-up 1:</b> a light check-in a few business days later.</li>
+          <li><b>Follow-up 2:</b> a final, polite close-out.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Opt-outs and bounces</h2>
+        <p>Anyone who asks to be removed, or whose address bounces, is blocked for good the same day and never contacted again.</p>
+      </div>
+      <div class="card">
+        <h2>Replies</h2>
+        <p>Anyone who replies with interest is sent to you the same business day, without waiting for Friday.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<section class="wrap none" id="noAccess" hidden>
+  <div class="card">
+    <h1 style="font-size:1.5rem">No tracker yet</h1>
+    <p class="muted" id="noAccessMsg">Your account is signed in, but there's no tracker shared with it yet. If you think this is a mistake, email tiarra@hellosenba.com.</p>
+  </div>
+</section>
+
+<section class="wrap none" id="notReady" hidden>
+  <div class="card">
+    <h1 style="font-size:1.5rem">The client portal is being set up</h1>
+    <p class="muted">Please check back soon.</p>
+  </div>
+</section>
+
+<footer class="wrap foot">Senba &nbsp;|&nbsp; hellosenba.com</footer>
+
+<script type="module">
+import { firebaseConfig, isConfigured } from './config.js';
+const $ = (id) => document.getElementById(id);
+const show = (id, on) => { $(id).hidden = !on; };
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+if (!isConfigured()) { show('notReady', true); }
+else {
+  const V = '10.12.2';
+  const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+  const A = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+  const F = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+  const app = initializeApp(firebaseConfig);
+  const auth = A.getAuth(app);
+  const db = F.getFirestore(app);
+
+  const STAGES = [
+    { k: 'Contacted', label: 'Email 1 sent', c: '#5d7f82' },
+    { k: 'Followed up', label: 'Followed up', c: '#123F43' },
+    { k: 'Replied', label: 'Replied', c: '#B8693F' },
+    { k: 'Call booked', label: 'Call booked', c: '#2F7D5B' },
+    { k: 'Met', label: 'Met', c: '#24694C' },
+    { k: 'Signed', label: 'Signed', c: '#1D5E45' },
+    { k: 'Blocked', label: 'Opted out or bounced', c: '#8A8F90' }
+  ];
+  const stage = (k) => STAGES.find((s) => s.k === k) || STAGES[0];
+  let leads = [], view = 'board';
+
+  $('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = $('loginMsg'); msg.className = 'msg'; msg.textContent = '';
+    $('signIn').disabled = true;
+    try { await A.signInWithEmailAndPassword(auth, $('email').value.trim(), $('password').value); }
+    catch (err) { msg.className = 'msg err'; msg.textContent = 'That email and password didn\'t match. Try again, or set a new password below.'; }
+    finally { $('signIn').disabled = false; }
+  });
+  $('forgot').addEventListener('click', async () => {
+    const msg = $('loginMsg'); const email = $('email').value.trim();
+    if (!email) { msg.className = 'msg err'; msg.textContent = 'Enter your email above first.'; return; }
+    try { await A.sendPasswordResetEmail(auth, email); } catch (e) { /* same message either way */ }
+    msg.className = 'msg ok'; msg.textContent = 'If that email has an account, a link to set your password is on its way.';
+  });
+  $('signOut').addEventListener('click', () => A.signOut(auth));
+  $('vBoard').addEventListener('click', () => { view = 'board'; draw(); });
+  $('vList').addEventListener('click', () => { view = 'list'; draw(); });
+  $('fType').addEventListener('change', draw);
+  $('q').addEventListener('input', draw);
+
+  A.onAuthStateChanged(auth, async (user) => {
+    ['appView', 'noAccess', 'loginView'].forEach((v) => show(v, false));
+    $('signOut').hidden = !user; $('who').textContent = user ? user.email : '';
+    if (!user) { show('loginView', true); return; }
+    try {
+      const q = F.query(F.collection(db, 'portals'), F.where('viewers', 'array-contains', user.email.toLowerCase()));
+      const snap = await F.getDocs(q);
+      if (snap.empty) { show('noAccess', true); return; }
+      const d = snap.docs[0].data();
+      leads = Array.isArray(d.leads) ? d.leads : [];
+      $('title').textContent = (d.phase ? d.phase + ': ' : '') + (d.name || 'Your outreach');
+      document.title = (d.name || 'Client') + ' | Senba';
+      $('updated').textContent = d.updatedAt ? new Date(d.updatedAt).toLocaleString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago', timeZoneName: 'short' }) : 'Not yet';
+      show('appView', true); tiles(); draw();
+    } catch (err) {
+      $('noAccessMsg').textContent = 'We couldn\'t load your tracker just now. Please refresh in a minute, or email tiarra@hellosenba.com.';
+      show('noAccess', true);
+    }
+  });
+
+  function tiles() {
+    const sent = leads.reduce((a, l) => a + [l.email1, l.followup1, l.followup2].filter(Boolean).length, 0);
+    const rep = leads.filter((l) => ['Replied', 'Call booked', 'Met', 'Signed'].includes(l.status)).length;
+    const pct = leads.length ? Math.round(rep / leads.length * 100) + '% reply rate' : '';
+    const blocked = leads.filter((l) => l.status === 'Blocked');
+    const T = [
+      ['Leads contacted', leads.length, '', ''],
+      ['Emails sent', sent, 'Intro and follow-ups', ''],
+      ['Replies', rep, pct, 'good'],
+      ['Calls booked', leads.filter((l) => ['Call booked', 'Met', 'Signed'].includes(l.status)).length, 'On your calendar', 'good'],
+      ['Opt-outs', blocked.filter((l) => /opt/i.test(l.latest || '')).length, 'Blocked for good', 'warn'],
+      ['Bounces', blocked.filter((l) => /bounce/i.test(l.latest || '')).length, 'Blocked for good', 'warn']
+    ];
+    $('tiles').innerHTML = T.map((t) => `<div class="tile ${t[3]}"><div class="n">${t[1]}</div><div class="l">${esc(t[0])}</div>${t[2] ? `<div class="s">${esc(t[2])}</div>` : ''}</div>`).join('');
+  }
+  function rows() { const s = $('q').value.trim().toLowerCase(), t = $('fType').value; return leads.filter((l) => (!t || l.type === t) && (!s || ((l.business || '') + ' ' + (l.city || '')).toLowerCase().includes(s))); }
+  function draw() {
+    const R = rows();
+    $('board').innerHTML = STAGES.map((st) => { const it = R.filter((l) => (l.status || 'Contacted') === st.k);
+      return `<div class="col"><h3>${esc(st.label)} <span>${it.length}</span></h3>${it.length ? it.map((l) => `<div class="lead" style="--c:${st.c}"><b>${esc(l.business)}</b><span class="m">${esc(l.city)}</span><div class="chips">${l.type ? `<span class="chip">${esc(l.type)}</span>` : ''}${l.latest ? `<span class="chip">${esc(l.latest)}</span>` : ''}</div></div>`).join('') : '<div class="empty">None yet</div>'}</div>`; }).join('');
+    $('rows').innerHTML = R.map((l) => { const st = stage(l.status); return `<tr><td><b>${esc(l.business)}</b></td><td>${esc(l.contact)}</td><td>${esc(l.type)}</td><td>${esc(l.city)}</td><td class="d">${esc(l.email1)}</td><td class="d">${esc(l.followup1)}</td><td class="d">${esc(l.followup2)}</td><td><span class="st" style="--c:${st.c}">${esc(st.label)}</span></td><td>${esc(l.latest)}</td></tr>`; }).join('') || '<tr><td colspan="9">No leads yet. Your first ones appear after the first Friday update.</td></tr>';
+    $('board').style.display = view === 'board' ? 'grid' : 'none';
+    $('list').style.display = view === 'list' ? 'block' : 'none';
+    $('vBoard').setAttribute('aria-pressed', view === 'board');
+    $('vList').setAttribute('aria-pressed', view === 'list');
+    for (const c of document.querySelectorAll('.stack td:not([data-l])')) { let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan; c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''; }
+  }
+}
+</script>
+</body>
+</html>
