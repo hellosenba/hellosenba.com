@@ -52,7 +52,10 @@ td.d{white-space:nowrap}
 .demo-page h1{font-size:clamp(2.8rem,8vw,6rem);max-width:12ch}
 .demo-page p{max-width:46ch;font-size:1.15rem;color:var(--band-soft);margin:20px 0 0}
 .demo-page .btn{margin-top:32px;font-size:1.15rem}
-.demo-page>svg{position:absolute;right:-8%;bottom:-12%;width:58%;fill:#1C5257}
+.demo-page{grid-template-columns:1fr}
+.demo-page>svg{position:absolute;right:calc(max(0px,(100vw - 1200px)/2) + max(4vw,18px));top:50%;transform:translateY(-50%);width:min(36vw,440px);height:auto;fill:#fff}
+.demo-page>svg path:last-child{fill:var(--accent)}
+.demo-page .wrap>*{max-width:min(46ch,52vw)}
 .homehead{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;padding-bottom:26px}
 .homehead h1{font-size:clamp(2.6rem,7vw,4.8rem)}
 .homehead p{margin:10px 0 0;font-size:1.1rem}
@@ -65,7 +68,7 @@ td.d{white-space:nowrap}
 .acts{display:flex;gap:22px}
 .preview{background:var(--accent);color:var(--accent-ink)}
 .preview .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;padding-top:4px;padding-bottom:4px}
-@media(max-width:860px){.client{grid-template-columns:1fr}.demo-page>svg{width:110%;opacity:.7}}
+@media(max-width:860px){.client{grid-template-columns:1fr}.demo-page{align-content:center}.demo-page .wrap{padding-bottom:20px}.demo-page .wrap>*{max-width:none}.demo-page>svg{position:static;transform:none;width:min(62vw,300px);margin:12px 0 48px max(4vw,18px)}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--ink-soft)}.stack td:empty{display:none}.tiles{display:grid;grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -162,13 +165,13 @@ td.d{white-space:nowrap}
 </div>
 
 <main class="demo-page" id="demoView" hidden>
-  <svg viewBox="0 0 143.2 100" aria-hidden="true"><use href="#crane"/></svg>
   <div class="wrap">
     <h1 id="demoTitle">Your demo</h1>
     <p><span id="demoPhase" hidden></span>Click anything you like. The people and records are fictional, and nothing you change is saved.</p>
     <button class="btn" id="openDemo" type="button">View your demo</button>
     <p>Questions or changes? Email <a href="mailto:tiarra@hellosenba.com">tiarra@hellosenba.com</a>.</p>
   </div>
+  <svg viewBox="0 0 143.2 100" aria-hidden="true"><path d="M0.0,55.3 L28.3,64.2 L30.6,79.4Z"/><path d="M22.3,0.0 L63.6,50.6 L34.7,80.5Z"/><path d="M37.1,83.6 L64.9,54.8 L88.9,77.9 L84.3,100.0Z"/><path d="M104.0,10.6 L89.9,73.5 L66.2,50.7Z"/><path d="M92.9,77.9 L105.7,49.4 L111.0,42.2 L121.4,46.8 L106.3,81.2 L88.6,98.2Z"/><path d="M113.4,39.0 L125.5,28.4 L143.2,52.1Z"/></svg>
 </main>
 
 <div class="demo-full" id="demoFull" hidden>
