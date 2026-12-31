@@ -32,9 +32,9 @@ textarea{min-height:180px;font-family:ui-monospace,Menlo,monospace;font-size:13p
 .muted{color:var(--ink-soft)}
 .small{font-size:.95rem}
 .login{flex:1;display:grid;grid-template-columns:1.15fr 1fr}
-.login .art{background:var(--band);display:grid;place-items:center;padding:32px;min-height:220px}
+.login .art{background:var(--band);display:grid;place-items:center;padding:20px;min-height:220px}
 /* The crane is the logo: always show it whole. */
-.login .art svg{width:min(76%,520px);height:auto;max-height:100%;fill:#fff}
+.login .art svg{width:100%;height:auto;max-height:calc(100vh - 200px);fill:#fff}
 .login .art svg .head{fill:var(--accent)}
 .login form,.login .card{border:0;padding:0;align-self:center;justify-self:start;width:min(400px,100%)}
 .login .side{display:grid;padding:48px clamp(20px,7vw,96px)}
@@ -42,7 +42,7 @@ textarea{min-height:180px;font-family:ui-monospace,Menlo,monospace;font-size:13p
 .login h1{font-size:clamp(2.4rem,5vw,3.6rem);margin-bottom:14px}
 .linkbtn{text-align:left;background:none;border:0;padding:6px 0;min-height:40px;font:inherit;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 footer.foot{margin-top:auto;padding-top:40px;padding-bottom:28px;font-size:.95rem;color:var(--ink-soft)}
-@media(max-width:800px){.login{grid-template-columns:1fr;grid-template-rows:200px 1fr}.login:not(:has(.art)){grid-template-rows:auto}.login .art{min-height:0;padding:24px}.login .art svg{width:auto;height:150px}.login .side{padding:32px 18px}.login form{align-self:start}}
+@media(max-width:800px){.login{grid-template-columns:1fr;grid-template-rows:auto 1fr}.login:not(:has(.art)){grid-template-rows:auto}.login .art{min-height:0;padding:20px}.login .art svg{width:100%;max-height:38vh}.login .side{padding:32px 18px}.login form{align-self:start}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .top .wrap{padding-top:10px;padding-bottom:10px}
 input[type=file]{padding:8px 0}
