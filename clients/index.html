@@ -74,11 +74,11 @@ td.d{white-space:nowrap}
 <section class="login" id="loginView" hidden>
   <form class="card" id="loginForm" novalidate>
     <h1>Client portal</h1>
-    <p class="muted small" style="margin:0">Sign in to see your work with Senba.</p>
     <label for="email">Email</label>
     <input id="email" type="email" autocomplete="username" required>
     <label for="password">Password</label>
     <input id="password" type="password" autocomplete="current-password" required>
+    <button class="linkbtn" id="showPw" type="button" aria-controls="password" style="margin-top:8px">Show password</button>
     <div style="margin-top:18px"><button class="btn" id="signIn" type="submit">Sign in</button></div>
     <button class="linkbtn" id="forgot" type="button">Forgot your password? Set a new one</button>
     <p class="msg" id="loginMsg" role="status"></p>
@@ -209,6 +209,9 @@ else {
     catch (err) { msg.className = 'msg err'; msg.textContent = 'That email and password didn\'t match. Try again, or set a new password below.'; }
     finally { $('signIn').disabled = false; }
   });
+  const showPw = (on) => { $('password').type = on ? 'text' : 'password'; $('showPw').textContent = on ? 'Hide password' : 'Show password'; };
+  $('showPw').addEventListener('click', () => showPw($('password').type === 'password'));
+  $('loginForm').addEventListener('submit', () => showPw(false));
   $('forgot').addEventListener('click', async () => {
     const msg = $('loginMsg'); const email = $('email').value.trim();
     if (!email) { msg.className = 'msg err'; msg.textContent = 'Enter your email above first.'; return; }
