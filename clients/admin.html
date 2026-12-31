@@ -75,6 +75,8 @@ th{font-size:.78rem;color:var(--ink-soft);position:sticky;top:0;background:var(-
       <input id="phase" value="Phase 1">
       <label for="viewers">Client emails allowed to view it (comma separated)</label>
       <input id="viewers" value="teneisha.street@accugeeks.com">
+      <label for="demoUrl">Demo link (only for demo clients, leave empty for lead trackers)</label>
+      <input id="demoUrl" type="url" placeholder="https://" autocomplete="off">
       <div class="row"><button class="btn btn-ghost btn-small" id="load" type="button">Load what's live now</button></div>
       <p class="msg" id="loadMsg" role="status"></p>
     </div>
@@ -171,7 +173,7 @@ else {
       const s = await F.getDoc(F.doc(db, 'portals', id));
       if (!s.exists()) { m.className = 'msg'; m.textContent = 'Nothing published for this client yet.'; return; }
       const d = s.data();
-      $('clientName').value = d.name || ''; $('phase').value = d.phase || ''; $('viewers').value = (d.viewers || []).join(', '); $('isSample').checked = !!d.sample; if (d.sampleUntil) $('sampleUntil').value = d.sampleUntil;
+      $('clientName').value = d.name || ''; $('phase').value = d.phase || ''; $('demoUrl').value = d.demoUrl || ''; $('viewers').value = (d.viewers || []).join(', '); $('isSample').checked = !!d.sample; if (d.sampleUntil) $('sampleUntil').value = d.sampleUntil;
       $('csv').value = [FIELDS.join(',')].concat((d.leads || []).map((l) => FIELDS.map((k) => '"' + String(l[k] || '').replace(/"/g, '""') + '"').join(','))).join('\n');
       preview();
       m.className = 'msg ok'; m.textContent = 'Loaded. Last published ' + (d.updatedAt ? new Date(d.updatedAt).toLocaleString() : 'unknown') + '.';
@@ -181,10 +183,12 @@ else {
     const id = $('clientId').value.trim(); const m = $('pubMsg');
     const viewers = $('viewers').value.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
     if (!id || !viewers.length) { m.className = 'msg err'; m.textContent = 'Add a client ID and at least one client email.'; return; }
+    const demoUrl = $('demoUrl').value.trim();
+    if (demoUrl && !/^https:\/\//i.test(demoUrl)) { m.className = 'msg err'; m.textContent = 'The demo link has to start with https://'; return; }
     $('publish').disabled = true;
     try {
-      await F.setDoc(F.doc(db, 'portals', id), { name: $('clientName').value.trim(), phase: $('phase').value.trim(), viewers, leads: parsed, sample: $('isSample').checked, sampleUntil: $('sampleUntil').value.trim(), updatedAt: new Date().toISOString() });
-      m.className = 'msg ok'; m.textContent = parsed.length ? 'Published ' + parsed.length + ' leads. The client sees them the next time they open the portal.' : 'Published with no leads yet. The client can sign in and will see an empty tracker until the first update.';
+      await F.setDoc(F.doc(db, 'portals', id), { name: $('clientName').value.trim(), phase: $('phase').value.trim(), viewers, demoUrl, leads: parsed, sample: $('isSample').checked, sampleUntil: $('sampleUntil').value.trim(), updatedAt: new Date().toISOString() });
+      m.className = 'msg ok'; m.textContent = demoUrl ? 'Published. The client sees a View your demo button when they sign in.' : parsed.length ? 'Published ' + parsed.length + ' leads. The client sees them the next time they open the portal.' : 'Published with no leads yet. The client can sign in and will see an empty tracker until the first update.';
     } catch (e) { m.className = 'msg err'; m.textContent = 'Publish failed (' + e.code + '). Make sure you\'re signed in as the confirmed admin email.'; }
     finally { $('publish').disabled = false; }
   });

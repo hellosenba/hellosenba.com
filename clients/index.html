@@ -70,7 +70,7 @@ td.d{white-space:nowrap}
 <section class="login" id="loginView" hidden>
   <form class="card" id="loginForm" novalidate>
     <h1>Client portal</h1>
-    <p class="muted small" style="margin:0">Sign in to see your live outreach tracker.</p>
+    <p class="muted small" style="margin:0">Sign in to see your work with Senba.</p>
     <label for="email">Email</label>
     <input id="email" type="email" autocomplete="username" required>
     <label for="password">Password</label>
@@ -127,6 +127,16 @@ td.d{white-space:nowrap}
     </section>
   </main>
 </div>
+
+<main class="wrap none" id="demoView" hidden>
+  <div class="card">
+    <p class="muted small" id="demoPhase" style="margin:0 0 6px"></p>
+    <h1 id="demoTitle" style="font-size:clamp(1.7rem,3.5vw,2.3rem)">Your demo</h1>
+    <p class="muted">Your demo is ready to explore. The people and records in it are fictional, and nothing you change is saved, so click anything you like.</p>
+    <p style="margin:20px 0 0"><a class="btn" id="demoLink" target="_blank" rel="noopener noreferrer">View your demo</a></p>
+    <p class="muted small" style="margin:18px 0 0">Questions or changes? Email <a href="mailto:tiarra@hellosenba.com">tiarra@hellosenba.com</a>.</p>
+  </div>
+</main>
 
 <section class="wrap none" id="noAccess" hidden>
   <div class="card">
@@ -193,7 +203,7 @@ else {
   $('q').addEventListener('input', draw);
 
   A.onAuthStateChanged(auth, async (user) => {
-    ['appView', 'noAccess', 'loginView'].forEach((v) => show(v, false));
+    ['appView', 'demoView', 'noAccess', 'loginView'].forEach((v) => show(v, false));
     $('signOut').hidden = !user; $('who').textContent = user ? user.email : '';
     if (!user) { show('loginView', true); return; }
     try {
@@ -201,6 +211,13 @@ else {
       const snap = await F.getDocs(q);
       if (snap.empty) { show('noAccess', true); return; }
       const d = snap.docs[0].data();
+      if (/^https:\/\//i.test(d.demoUrl || '')) {
+        $('demoTitle').textContent = d.name || 'Your demo';
+        $('demoPhase').textContent = d.phase || '';
+        $('demoLink').href = d.demoUrl;
+        document.title = (d.name || 'Client') + ' | Senba';
+        show('demoView', true); return;
+      }
       leads = Array.isArray(d.leads) ? d.leads : [];
       $('title').textContent = (d.phase ? d.phase + ': ' : '') + (d.name || 'Your outreach');
       document.title = (d.name || 'Client') + ' | Senba';
