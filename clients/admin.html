@@ -52,6 +52,14 @@ th{font-size:.78rem;color:var(--ink-soft);position:sticky;top:0;background:var(-
   <div class="card"><h1 style="font-size:1.5rem">Not set up yet</h1><p class="muted">Add the Firebase settings to clients/config.js first.</p></div>
 </section>
 
+<section class="wrap" id="notAdminView" hidden style="padding-top:40px;padding-bottom:40px">
+  <div class="card">
+    <h1 style="font-size:1.5rem">This page is for the Senba admin</h1>
+    <p class="muted">You're signed in as <b id="notAdminEmail"></b>. To manage clients, sign out and sign in with the admin email.</p>
+    <a class="btn" href="./">Go to your client page</a>
+  </div>
+</section>
+
 <section class="wrap" id="verifyView" hidden style="padding:40px 0">
   <div class="card">
     <h1 style="font-size:1.5rem">Confirm your email first</h1>
@@ -203,10 +211,10 @@ else {
   });
 
   A.onAuthStateChanged(auth, (user) => {
-    ['loginView', 'verifyView', 'appView'].forEach((v) => { $(v).hidden = true; });
+    ['loginView', 'notAdminView', 'verifyView', 'appView'].forEach((v) => { $(v).hidden = true; });
     $('signOut').hidden = !user; $('who').textContent = user ? user.email : '';
     if (!user) { $('loginView').hidden = false; return; }
-    if ((user.email || '').toLowerCase() !== ADMIN_EMAIL) { $('loginView').hidden = false; $('loginMsg').className = 'msg err'; $('loginMsg').textContent = 'This page is for the Senba admin only.'; A.signOut(auth); return; }
+    if ((user.email || '').toLowerCase() !== ADMIN_EMAIL) { $('notAdminEmail').textContent = user.email || ''; $('notAdminView').hidden = false; return; }
     if (!user.emailVerified) { $('verifyView').hidden = false; return; }
     user.getIdToken(true).catch(() => {}).then(() => {
       $('appView').hidden = false;
