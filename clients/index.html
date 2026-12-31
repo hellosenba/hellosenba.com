@@ -44,7 +44,6 @@ td.d{white-space:nowrap}
 .none{padding-top:56px;padding-bottom:40px}
 .none .card{max-width:640px}
 .demo-full{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--bg)}
-.demo-bar{background:var(--band);color:#fff;padding:4px 18px}
 #demoHost{flex:1;min-height:0}
 #demoHost iframe{display:block;width:100%;height:100%;border:0;background:#fff}
 .demo-page{flex:1;background:var(--band);color:#fff;display:grid;align-items:center;overflow:hidden;position:relative}
@@ -176,7 +175,6 @@ td.d{white-space:nowrap}
 </main>
 
 <div class="demo-full" id="demoFull" hidden>
-  <div class="demo-bar"><button class="textbtn" id="closeDemo" type="button">Back to portal</button></div>
   <div id="demoHost"></div>
 </div>
 
@@ -224,15 +222,22 @@ else {
   ];
   const stage = (k) => STAGES.find((s) => s.k === k) || STAGES[0];
   let demoHtml = '';
-  const closeDemo = () => { $('demoHost').replaceChildren(); show('demoFull', false); };
+  // The demo fills the whole window. Leave with the browser's Back button, Esc, or the demo's own Exit link.
+  let titleBefore = '';
+  const closeDemo = () => { if ($('demoFull').hidden) return; $('demoHost').replaceChildren(); show('demoFull', false); document.title = titleBefore; document.body.style.overflow = ''; };
+  const leaveDemo = () => { if (!$('demoFull').hidden) history.back(); };
+  addEventListener('popstate', () => { closeDemo(); $('openDemo').focus(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') leaveDemo(); });
+  addEventListener('message', (e) => { const f = $('demoHost').firstChild; if (f && e.source === f.contentWindow && e.data === 'exit-demo') leaveDemo(); });
   $('openDemo').addEventListener('click', () => {
     // Sandboxed without same-origin, so a demo can never reach the client's sign-in.
     const f = document.createElement('iframe');
     f.title = 'Your demo'; f.setAttribute('sandbox', 'allow-scripts allow-forms allow-modals allow-downloads allow-popups');
     f.allow = 'clipboard-write'; f.srcdoc = demoHtml;
-    $('demoHost').replaceChildren(f); show('demoFull', true); $('closeDemo').focus();
+    $('demoHost').replaceChildren(f); show('demoFull', true); f.focus();
+    titleBefore = document.title; document.title = (demoHtml.match(/<title>([^<]*)/i) || [])[1] || titleBefore;
+    document.body.style.overflow = 'hidden'; history.pushState({ demo: 1 }, '');
   });
-  $('closeDemo').addEventListener('click', () => { closeDemo(); $('openDemo').focus(); });
   let leads = [], view = 'board';
 
   $('loginForm').addEventListener('submit', async (e) => {
