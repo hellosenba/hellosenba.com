@@ -135,12 +135,12 @@ td.d{white-space:nowrap}
           <button type="button" id="vBoard" aria-pressed="true">Pipeline</button>
           <button type="button" id="vList" aria-pressed="false">List</button>
         </div>
-        <select id="fType" aria-label="Filter by type"><option value="">All types</option><option>Agent</option><option>Team lead</option><option>Broker</option></select>
-        <input id="q" type="search" placeholder="Search business or city" aria-label="Search">
+        <select id="fType" aria-label="Filter by type"><option value="">All types</option></select>
+        <input id="q" type="search" placeholder="Search business or location" aria-label="Search">
       </div>
       <div id="board" class="board" aria-live="polite"></div>
       <div id="list" class="listwrap">
-        <table class="stack"><thead><tr><th>Business</th><th>Contact</th><th>Type</th><th>City</th><th>Email 1</th><th>Follow-up 1</th><th>Follow-up 2</th><th>Status</th><th>Latest</th></tr></thead><tbody id="rows"></tbody></table>
+        <table class="stack"><thead><tr><th>Business</th><th>Contact</th><th>Type</th><th>Location</th><th>Email 1</th><th>Follow-up 1</th><th>Follow-up 2</th><th>Status</th><th>Latest</th></tr></thead><tbody id="rows"></tbody></table>
       </div>
     </section>
     <section class="legend">
@@ -296,6 +296,10 @@ else {
     $('sampleNote').hidden = !d.sample;
     if (d.sample && d.sampleUntil) $('sampleUntil').textContent = 'Your real leads replace them on ' + d.sampleUntil + '.';
     $('updated').textContent = when(d.updatedAt);
+    // Build the type filter from this client's own leads (real estate, SACCOs, anything).
+    const types = [...new Set(leads.map((l) => (l.type || '').trim()).filter(Boolean))].sort();
+    $('fType').innerHTML = '<option value="">All types</option>' + types.map((t) => `<option>${esc(t)}</option>`).join('');
+    $('fType').hidden = types.length < 2;
     show('appView', true); tiles(); draw();
   }
 
