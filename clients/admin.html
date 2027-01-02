@@ -71,6 +71,7 @@ th{font-size:.78rem;color:var(--ink-soft);position:sticky;top:0;background:var(-
 
 <main class="wrap" id="appView" hidden>
   <p style="margin:0 0 14px"><a href="./">Back to all clients</a></p>
+  <div class="card" id="readyNote" hidden style="margin-bottom:16px;border-left:4px solid var(--accent, #e9aa88)"><p class="step" style="margin-top:0">Ready to publish</p><p style="margin:0">Everything below is filled in for <b id="readyName"></b>. Check the preview at the bottom, then tap <b>Publish to client</b>, or publish right here.</p><div class="row"><button class="btn" id="readyPublish" type="button">Publish to client</button></div></div>
   <h1>Publish a client update</h1>
   <p class="muted" style="margin:0">Every Friday by 3:00 PM CT: copy the client's contacted leads from HQ, paste them here, check the preview, and publish.</p>
   <div class="grid">
@@ -129,6 +130,15 @@ function parseCSV(text) {
   }
   row.push(f); if (row.some((c) => c.trim())) out.push(row);
   return out;
+}
+function readFill() {
+  const h = location.hash;
+  if (!h.startsWith('#fill=')) return null;
+  try {
+    const b64 = h.slice(6).replace(/-/g, '+').replace(/_/g, '/');
+    const bin = atob(b64 + '='.repeat((4 - b64.length % 4) % 4));
+    return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (ch) => ch.charCodeAt(0))));
+  } catch (e) { return null; }
 }
 let parsed = [];
 function readPaste() {
@@ -191,6 +201,7 @@ else {
   });
   const params = new URLSearchParams(location.search);
   let isNew = params.has('new'), opened = false;
+  $('readyPublish').addEventListener('click', () => { $('publish').click(); $('pubMsg').scrollIntoView({ block: 'center' }); });
   $('publish').addEventListener('click', async () => {
     const id = $('clientId').value.trim(); const m = $('pubMsg');
     const viewers = $('viewers').value.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
@@ -220,6 +231,18 @@ else {
     user.getIdToken(true).catch(() => {}).then(() => {
       $('appView').hidden = false;
       if (opened) return; opened = true;
+      // One-tap setup: a link ending in #fill=... carries the whole client update, so nothing needs typing.
+      // It lives only in the link (the part after # is never sent to any server or saved in the repo).
+      const fill = readFill();
+      if (fill) {
+        $('clientId').value = fill.id || ''; $('clientName').value = fill.name || ''; $('phase').value = fill.phase || '';
+        $('viewers').value = (fill.viewers || []).join(', '); $('csv').value = fill.csv || '';
+        preview(); $('isSample').checked = !!fill.sample; $('sampleUntil').value = fill.sampleUntil || '';
+        isNew = fill.mode === 'new';
+        $('readyName').textContent = fill.name || fill.id || 'this client'; $('readyNote').hidden = false;
+        history.replaceState(null, '', location.pathname);
+        return;
+      }
       const id = params.get('client');
       if (isNew) ['clientId', 'clientName', 'phase', 'viewers'].forEach((k) => { $(k).value = ''; });
       else if (id) { $('clientId').value = id; $('load').click(); }
